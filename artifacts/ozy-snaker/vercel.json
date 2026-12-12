@@ -7,6 +7,38 @@
       "destination": "https://shoeswebsite-kyn8.onrender.com/api/:path*"
     },
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/products.html"
+    },
+    {
+      "source": "/products/1",
+      "destination": "/products/1.html"
+    },
+    {
+      "source": "/products/2",
+      "destination": "/products/2.html"
+    },
+    {
+      "source": "/products/3",
+      "destination": "/products/3.html"
+    },
+    {
+      "source": "/shoes",
+      "destination": "/shoes.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

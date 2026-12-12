@@ -532,3 +532,13 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 - Homepage ShoeStore opening hours aur Contact page timing ko same schedule par rakha
 
 **Result:** Final FAQ set frontend typecheck aur production build ke saath pass hai.
+
+### 61. Google Search Console indexing audit and route prerender
+**Date:** 2026-12-12
+**Kya kiya:**
+- Coverage Drilldown mein 8 affected URLs (`Discovered - currently not indexed`) mile; sab URLs 200 de rahe the, robots.txt allow karta tha, aur sitemap mein listed the
+- Vite/React ke initial HTML mein khaali root ki wajah se 9 sitemap routes ke liye unique metadata, canonical, heading, summary aur crawlable internal links ka prerender generator add kiya
+- Vercel rewrites ko route HTML files par point kiya; product detail ke temporary API failure par ab `noindex` nahi lagta (sirf invalid ID/actual 404 noindex hoga)
+- Sitemap `lastmod` ko current page-change date se update kiya
+
+**Result:** Standalone prerender test mein sab 9 route documents pass hue. Full build/typecheck nahi chal sake, kyunki pnpm aur workspace `node_modules` is machine par available nahi the.

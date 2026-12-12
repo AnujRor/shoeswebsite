@@ -1,0 +1,106 @@
+{
+  "siteUrl": "https://ozy-sneakers-frontend.vercel.app",
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Ozy Sneakers – Shoes Shop Near Pundri, Kaithal",
+      "description": "Shoes shop in Pundri, Kaithal. Sports shoes, sneakers, casual shoes - sab kuch ek jagah. Best price, genuine quality. Call ya WhatsApp karke order karein.",
+      "heading": "OZY SNEAKERS",
+      "intro": "Sports shoes, sneakers aur casual footwear Ozy Sneakers, Pundri, Kaithal mein dekhein.",
+      "links": [
+        { "href": "/shoes", "label": "Explore the collection" },
+        { "href": "/contact", "label": "Shop address and contact" }
+      ]
+    },
+    "about": {
+      "path": "/about",
+      "title": "Ozy Sneakers Ke Baare Mein – Pundri Ki Shoe Dukan",
+      "description": "Ozy Sneakers Pundri, Kaithal ki ek bharosemand shoe dukan hai. Genuine quality, sahi daam - hamesha customer ko khush rakhne ki koshish.",
+      "heading": "OUR STORY",
+      "intro": "Ozy Sneakers ek men's footwear shop hai jo Pundri, Kaithal mein sports shoes, running shoes, casual sneakers aur sandals offer karti hai.",
+      "links": [
+        { "href": "/shoes", "label": "Browse the collection" },
+        { "href": "/contact", "label": "Visit or contact the shop" }
+      ]
+    },
+    "contact": {
+      "path": "/contact",
+      "title": "Ozy Sneakers Number aur Address – Pundri, Kaithal",
+      "description": "Shoe shop ka number ya address chahiye? Ozy Sneakers ko call karo ya WhatsApp karo - Pundri, Kaithal mein hi dukan hai.",
+      "heading": "CONTACT OZY SNEAKERS",
+      "intro": "Ozy Sneakers Gaushala Market, Jashan Complex, Habri Road, Pundri, Haryana 136026 mein hai. Call ya WhatsApp: +91 79000-51580.",
+      "links": [
+        { "href": "/shoes", "label": "Browse the collection" },
+        { "href": "/", "label": "Go to the home page" }
+      ]
+    },
+    "gallery": {
+      "path": "/gallery",
+      "title": "Naye Shoes Design Dekho – Ozy Sneakers Pundri",
+      "description": "New shoes aur latest design dekhne ke liye Ozy Sneakers ki gallery dekho. Naya stock aata rehta hai Pundri, Kaithal ki dukan mein.",
+      "heading": "OZY GALLERY",
+      "intro": "Ozy Sneakers ki shoe designs aur collection dekhein. Naya stock Pundri, Kaithal ki shop par aata rehta hai.",
+      "links": [
+        { "href": "/shoes", "label": "View the collection" },
+        { "href": "/contact", "label": "Ask about current stock" }
+      ]
+    },
+    "shopAll": {
+      "path": "/products",
+      "title": "All Sneakers & Sports Shoes – Ozy Sneakers Pundri Mein Available",
+      "description": "Ozy Sneakers Pundri, Kaithal mein available saare sneakers aur sports shoes ek jagah dekho. Browse full catalog, filter by brand, category and availability - genuine pair order karo WhatsApp pe.",
+      "heading": "SHOP ALL",
+      "intro": "Ozy Sneakers ke sports shoes aur sneakers ka catalog dekhein. Brand, category aur availability ke hisaab se browse karein.",
+      "links": [
+        { "href": "/shoes", "label": "Browse by brand" },
+        { "href": "/contact", "label": "Ask about availability" }
+      ]
+    },
+    "shoes": {
+      "path": "/shoes",
+      "title": "Sneakers Collection by Brand – Jordan, Nike, LV | Ozy Sneakers",
+      "description": "Browse Ozy Sneakers Pundri collection brand-wise - Jordan, Louis Vuitton, Nike, New Balance aur Onitsuka Tiger. Har brand ki premium aur genuine sneakers dukan pe try karke pao.",
+      "heading": "OUR COLLECTION",
+      "intro": "Jordan, Louis Vuitton, Nike, New Balance aur Onitsuka Tiger styles ko brand-wise browse karein. Pundri shop par sizes try karne ke liye visit karein.",
+      "links": [
+        { "href": "/products", "label": "See all products" },
+        { "href": "/contact", "label": "Shop address and contact" }
+      ]
+    }
+  },
+  "products": {
+    "1": {
+      "path": "/products/1",
+      "title": "Nike Air Force 1 Low Chocolate | Ozy Sneakers Pundri Kaithal",
+      "description": "Nike Air Force 1 Low Chocolate at Ozy Sneakers Pundri Kaithal - genuine quality Sneakers shoes. Visit our shoe shop in Pundri, Kaithal, Haryana.",
+      "heading": "Nike Air Force 1 Low Chocolate",
+      "intro": "Nike Air Force 1 Low Chocolate sneaker at Ozy Sneakers, Pundri, Kaithal. Contact the shop to confirm current availability and sizes.",
+      "links": [
+        { "href": "/products", "label": "Browse all products" },
+        { "href": "/contact", "label": "Confirm availability" }
+      ]
+    },
+    "2": {
+      "path": "/products/2",
+      "title": "Onitsuka Tiger Mexico 66 Cream | Ozy Sneakers Pundri Kaithal",
+      "description": "Onitsuka Tiger Mexico 66 Cream at Ozy Sneakers Pundri Kaithal - genuine quality Sneakers shoes. Visit our shoe shop in Pundri, Kaithal, Haryana.",
+      "heading": "Onitsuka Tiger Mexico 66 Cream",
+      "intro": "Onitsuka Tiger Mexico 66 Cream sneaker at Ozy Sneakers, Pundri, Kaithal. Contact the shop to confirm current availability and sizes.",
+      "links": [
+        { "href": "/products", "label": "Browse all products" },
+        { "href": "/contact", "label": "Confirm availability" }
+      ]
+    },
+    "3": {
+      "path": "/products/3",
+      "title": "Onitsuka Tiger Mexico 66 Black | Ozy Sneakers Pundri Kaithal",
+      "description": "Onitsuka Tiger Mexico 66 Black at Ozy Sneakers Pundri Kaithal - genuine quality Sneakers shoes. Visit our shoe shop in Pundri, Kaithal, Haryana.",
+      "heading": "Onitsuka Tiger Mexico 66 Black",
+      "intro": "Onitsuka Tiger Mexico 66 Black sneaker at Ozy Sneakers, Pundri, Kaithal. Contact the shop to confirm current availability and sizes.",
+      "links": [
+        { "href": "/products", "label": "Browse all products" },
+        { "href": "/contact", "label": "Confirm availability" }
+      ]
+    }
+  }
+}

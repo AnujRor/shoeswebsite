@@ -686,5 +686,13 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 - Homepage FAQPage JSON-LD, ShoeStore hours aur Contact page timing ko same values par align kiya
 - Frontend production build aur TypeScript check pass
 
+### 61. Google Search Console indexing audit and route prerender
+**Date:** 2026-12-12
+- Coverage Drilldown CSV mein 8 affected URLs aur `Discovered - currently not indexed` status mila; sab routes HTTP 200 hain, robots.txt allow karta hai, aur sitemap mein present hain
+- Vite/React ke initial HTML mein khaali root tha, isliye 9 sitemap pages ke liye unique title, description, canonical, heading, summary aur internal links wale prerendered HTML outputs add kiye
+- Vercel rewrites ko prerendered routes par direct kiya; product detail API ke temporary errors ab galti se `noindex` nahi lagate (sirf invalid ID/actual 404 noindex hote hain)
+- Sitemap `lastmod` ko current page change date par update kiya
+- Standalone prerender test mein 9 routes validate huye; full Vite build/typecheck nahi chal sake kyunki workspace dependencies aur pnpm is machine par installed nahi hain
+
 ---
 *Yeh file living document hai — jab bhi project badle ya naya task ho, isi ko update karo.*

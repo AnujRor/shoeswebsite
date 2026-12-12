@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import seoPages from "@/data/seoPages.json";
 
 import heroBg from "@assets/generated_images/hero-bg.webp";
 import catRunning from "@assets/generated_images/cat-running.webp";
@@ -31,17 +32,17 @@ export default function About() {
     <div className="flex flex-col w-full">
       {/* SEO */}
       <Helmet>
-        <title>Ozy Sneakers Ke Baare Mein – Pundri Ki Shoe Dukan</title>
-        <meta name="title" content="Ozy Sneakers Ke Baare Mein – Pundri Ki Shoe Dukan" />
-        <meta name="description" content="Ozy Sneakers Pundri, Kaithal ki ek bharosemand shoe dukan hai. Genuine quality, sahi daam - hamesha customer ko khush rakhne ki koshish." />
+        <title>{seoPages.pages.about.title}</title>
+        <meta name="title" content={seoPages.pages.about.title} />
+        <meta name="description" content={seoPages.pages.about.description} />
         <meta name="keywords" content="bharosemand shoe dukan, genuine shoes Kaithal, achhi dukan shoes ki" />
         <link rel="canonical" href={canonicalUrl("/about")} />
-        <meta property="og:title" content="Ozy Sneakers Ke Baare Mein – Pundri Ki Shoe Dukan" />
-        <meta property="og:description" content="Ozy Sneakers ki kahani - Pundri, Kaithal ki trusted shoe shop. 10+ saal ka experience, genuine brands, customer-first approach." />
+        <meta property="og:title" content={seoPages.pages.about.title} />
+        <meta property="og:description" content={seoPages.pages.about.description} />
         <meta property="og:url" content={`${SITE_URL}/about`} />
         <meta property="og:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
-        <meta name="twitter:title" content="Ozy Sneakers Ke Baare Mein – Pundri Ki Shoe Dukan" />
-        <meta name="twitter:description" content="Ozy Sneakers ki kahani - Pundri, Kaithal ki trusted shoe shop. 10+ saal ka experience, genuine brands, customer-first approach." />
+        <meta name="twitter:title" content={seoPages.pages.about.title} />
+        <meta name="twitter:description" content={seoPages.pages.about.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
       </Helmet>
       {/* Hero Section */}

@@ -7,6 +7,7 @@ import { useMemo, useState, useEffect, useRef, type CSSProperties } from "react"
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Helmet } from "react-helmet-async";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import seoPages from "@/data/seoPages.json";
 import {
   Accordion,
   AccordionContent,
@@ -284,17 +285,17 @@ export default function Home() {
     <div className="flex flex-col w-full">
       {/* SEO */}
       <Helmet>
-        <title>Ozy Sneakers – Shoes Shop Near Pundri, Kaithal</title>
-        <meta name="title" content="Ozy Sneakers – Shoes Shop Near Pundri, Kaithal" />
-        <meta name="description" content="Shoes shop in Pundri, Kaithal. Sports shoes, sneakers, casual shoes - sab kuch ek jagah. Best price, genuine quality. Call ya WhatsApp karke order karein." />
+        <title>{seoPages.pages.home.title}</title>
+        <meta name="title" content={seoPages.pages.home.title} />
+        <meta name="description" content={seoPages.pages.home.description} />
         <meta name="keywords" content="shoes shop near me, juta dukan Pundri, shoe shop Kaithal, sneakers wali dukan, sasty shoes Kaithal, shoes ki dukan" />
         <link rel="canonical" href={canonicalUrl("/")} />
-        <meta property="og:title" content="Ozy Sneakers – Shoes Shop Near Pundri, Kaithal" />
-        <meta property="og:description" content="Shoes shop in Pundri, Kaithal. Sports shoes, sneakers, casual shoes - sab kuch ek jagah. Best price, genuine quality." />
+        <meta property="og:title" content={seoPages.pages.home.title} />
+        <meta property="og:description" content={seoPages.pages.home.description} />
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
-        <meta name="twitter:title" content="Ozy Sneakers – Shoes Shop Near Pundri, Kaithal" />
-        <meta name="twitter:description" content="Shoes shop in Pundri, Kaithal. Sports shoes, sneakers, casual shoes - sab kuch ek jagah. Best price, genuine quality." />
+        <meta name="twitter:title" content={seoPages.pages.home.title} />
+        <meta name="twitter:description" content={seoPages.pages.home.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
         <script type="application/ld+json">
           {JSON.stringify({

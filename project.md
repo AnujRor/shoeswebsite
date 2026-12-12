@@ -554,3 +554,11 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 - `pnpm` aur workspace TypeScript compiler available na hone ki wajah se typecheck nahi chal saka
 
 **Result:** Production par test kiye gaye paanch remaining URLs Google ke liye available hain. Sitemap submission successful hai; actual indexing abhi pending hai.
+
+### 64. Gallery title unchanged + keywords update
+**Date:** 2026-12-12
+**Kya kiya:**
+- User ne kaha: Gallery ka title `"Naye Shoes Design Dekho – Ozy Sneakers Pundri"` change na kiya jaye — title wahi rakha
+- `src/pages/Gallery.tsx` mein keywords update kiye: `best shoes in Pundri (Kaithal)` add kiya saath hi related keywords (best shoes shop Pundri, best sneaker shop Kaithal, sneakers shop Pundri, Pundri shoe store)
+
+**Result:** Gallery title original wahi rakha gaya; keywords mein "best shoes in Pundri (Kaithal)" jod diya gaya.

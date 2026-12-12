@@ -90,7 +90,7 @@ export default function Gallery() {
         <title>{seoPages.pages.gallery.title}</title>
         <meta name="title" content={seoPages.pages.gallery.title} />
         <meta name="description" content={seoPages.pages.gallery.description} />
-        <meta name="keywords" content="naye shoes design, latest shoes 2026, new sneakers, shoe design dekhna" />
+        <meta name="keywords" content="best shoes in Pundri (Kaithal), best shoes shop Pundri, best sneaker shop Kaithal, sneakers shop Pundri, Pundri shoe store, naye shoes design, latest shoes 2026, new sneakers, shoe design dekhna" />
         <link rel="canonical" href={canonicalUrl("/gallery")} />
         <meta property="og:title" content={seoPages.pages.gallery.title} />
         <meta property="og:description" content={seoPages.pages.gallery.description} />

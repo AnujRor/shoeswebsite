@@ -705,5 +705,11 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 - `/products` ke liye indexing request daily quota se reject hui; aaj koi URL indexing request accept nahi hui. Quota reset ke baad request try karni hogi; sitemap processing aur actual indexing Google ke timing par depend karte hain
 - Full typecheck nahi chala: is machine par `pnpm` aur workspace TypeScript compiler available nahi hain
 
+### 64. Gallery title unchanged + keywords update
+**Date:** 2026-12-12
+- User ne kaha: Gallery ka title `"Naye Shoes Design Dekho – Ozy Sneakers Pundri"` change na kiya jaye — title wahi rakha
+- `src/pages/Gallery.tsx` mein keywords update kiye: `best shoes in Pundri (Kaithal)` add kiya saath hi related keywords (best shoes shop Pundri, best sneaker shop Kaithal, sneakers shop Pundri, Pundri shoe store)
+- Local typecheck nahi chala (is machine par pnpm/TypeScript available nahi)
+
 ---
 *Yeh file living document hai — jab bhi project badle ya naya task ho, isi ko update karo.*

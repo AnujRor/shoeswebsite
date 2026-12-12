@@ -542,3 +542,12 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 - Sitemap `lastmod` ko current page-change date se update kiya
 
 **Result:** Standalone prerender test mein sab 9 route documents pass hue. Full build/typecheck nahi chal sake, kyunki pnpm aur workspace `node_modules` is machine par available nahi the.
+
+### 62. Googlebot API access fix for product indexing
+**Date:** 2026-12-12
+**Kya kiya:**
+- Search Console live test mein `/products` Soft 404 ka cause mila: robots.txt API products, brands, aur categories ko block kar raha tha
+- Sirf in read-only API endpoints ko allow kiya; baaki `/api/` routes blocked rakhe
+- `pnpm` aur workspace TypeScript compiler available na hone ki wajah se typecheck nahi chal saka
+
+**Result:** Local robots rule update complete hai; production deploy aur Search Console live re-test pending hain.

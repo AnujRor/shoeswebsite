@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /cart
 Disallow: /api/
+Allow: /api/products
+Allow: /api/brands
+Allow: /api/categories
 
 Sitemap: https://ozy-sneakers-frontend.vercel.app/sitemap.xml

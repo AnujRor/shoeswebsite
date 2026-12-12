@@ -698,10 +698,12 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 ### 62. Googlebot API access fix for product indexing
 **Date:** 2026-12-12
 - Search Console live test ne `/products` ko Soft 404 dikhaya kyunki `robots.txt` Googlebot ko `/api/products`, `/api/brands`, aur `/api/categories` se rok raha tha
-- `robots.txt` mein in teen read-only endpoints ko explicitly allow kiya, jabki baaki `/api/` routes blocked rakhe
-- Production live test ab `/products` ko indexable dikhata hai; follow-up resource check mein `/api/assets/` ke chaar product images blocked mile, isliye image assets ke liye bhi allow rule add kiya
+- `robots.txt` mein in teen read-only endpoints aur `/api/assets/` ko explicitly allow kiya; baaki `/api/` routes blocked rakhe
+- Production ke fresh live test mein `/products` available to Google aaya aur saare page resources load hue
+- `/contact` aur `/products/1`, `/products/2`, `/products/3` ke live tests bhi pass hue; teeno product pages par valid product snippets mile. `/`, `/about`, `/gallery`, aur `/shoes` pehle se indexed the
+- URL Inspection mein `/contact` aur `/products/3` ke liye referring sitemap detect nahi hua, jabki dono published sitemap mein hain. GSC Sitemaps report mein sitemap successful tha aur 9 pages discover hue; `sitemap.xml` ko dobara submit kiya, submission successful hui
+- `/products` ke liye indexing request daily quota se reject hui; aaj koi URL indexing request accept nahi hui. Quota reset ke baad request try karni hogi; sitemap processing aur actual indexing Google ke timing par depend karte hain
 - Full typecheck nahi chala: is machine par `pnpm` aur workspace TypeScript compiler available nahi hain
-- Google indexing request daily quota ki wajah se reject hui; quota reset ke baad dobara request karni hogi
 
 ---
 *Yeh file living document hai — jab bhi project badle ya naya task ho, isi ko update karo.*

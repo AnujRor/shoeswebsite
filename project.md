@@ -547,8 +547,10 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 **Date:** 2026-12-12
 **Kya kiya:**
 - Search Console live test mein `/products` Soft 404 ka cause mila: robots.txt API products, brands, aur categories ko block kar raha tha
-- Sirf in read-only API endpoints ko allow kiya; baaki `/api/` routes blocked rakhe
-- Production live test ke baad page indexable mila, lekin 4 product image resources `/api/assets/` ki wajah se blocked the; image path allow kiya
+- In read-only endpoints aur `/api/assets/` ko allow kiya; baaki `/api/` routes blocked rakhe
+- Fresh live test mein `/products` Google ke liye available tha aur saare resources load hue. `/contact` aur `/products/1`, `/products/2`, `/products/3` ke live tests bhi pass hue; product pages par valid product snippets mile
+- `/contact` aur `/products/3` URL Inspection mein referring sitemap nahi dikhaya, halanki dono XML sitemap mein listed hain. Sitemap report successful thi (9 pages discovered); `sitemap.xml` dobara submit hua aur Google ne submission successfully accept ki
+- `/products` ke indexing request par daily quota error aaya; kisi URL ke liye request accept nahi hui. Quota reset ke baad dobara try karna hai; sitemap processing/indexing Google ke schedule par hoga
 - `pnpm` aur workspace TypeScript compiler available na hone ki wajah se typecheck nahi chal saka
 
-**Result:** Product page live test mein indexable hai. Indexing request daily quota se reject hui; asset rule deploy aur final live verification pending hain.
+**Result:** Production par test kiye gaye paanch remaining URLs Google ke liye available hain. Sitemap submission successful hai; actual indexing abhi pending hai.

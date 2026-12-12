@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import seoPages from "@/data/seoPages.json";
 
 // ─── ADD YOUR IMAGES HERE ───────────────────────────────────────────────────
 // Sirf image ka path likho. New image add karni ho to:
@@ -86,17 +87,17 @@ export default function Gallery() {
     <div className="flex flex-col w-full">
       {/* SEO */}
       <Helmet>
-        <title>Naye Shoes Design Dekho – Ozy Sneakers Pundri</title>
-        <meta name="title" content="Naye Shoes Design Dekho – Ozy Sneakers Pundri" />
-        <meta name="description" content="New shoes aur latest design dekhne ke liye Ozy Sneakers ki gallery dekho. Naya stock aata rehta hai Pundri, Kaithal ki dukan mein." />
+        <title>{seoPages.pages.gallery.title}</title>
+        <meta name="title" content={seoPages.pages.gallery.title} />
+        <meta name="description" content={seoPages.pages.gallery.description} />
         <meta name="keywords" content="naye shoes design, latest shoes 2026, new sneakers, shoe design dekhna" />
         <link rel="canonical" href={canonicalUrl("/gallery")} />
-        <meta property="og:title" content="Naye Shoes Design Dekho – Ozy Sneakers Pundri" />
-        <meta property="og:description" content="Ozy Sneakers ki latest shoe designs aur collection dekho. New arrivals, trending sneakers, exclusive styles Pundri Kaithal." />
+        <meta property="og:title" content={seoPages.pages.gallery.title} />
+        <meta property="og:description" content={seoPages.pages.gallery.description} />
         <meta property="og:url" content={`${SITE_URL}/gallery`} />
         <meta property="og:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
-        <meta name="twitter:title" content="Naye Shoes Design Dekho – Ozy Sneakers Pundri" />
-        <meta name="twitter:description" content="Ozy Sneakers ki latest shoe designs aur collection dekho. New arrivals, trending sneakers, exclusive styles Pundri Kaithal." />
+        <meta name="twitter:title" content={seoPages.pages.gallery.title} />
+        <meta name="twitter:description" content={seoPages.pages.gallery.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
         <script type="application/ld+json">
           {JSON.stringify({

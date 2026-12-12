@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { getProductAlt, getProductName } from "@/data/productNames";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import seoPages from "@/data/seoPages.json";
 import heroBg from "@assets/file_000000003a8481faa411ec2156d92906_1784783072991.webp";
 
 // Brand images
@@ -65,17 +66,17 @@ export default function ShoesCategory() {
     <div className="flex flex-col w-full">
       {/* SEO */}
       <Helmet>
-        <title>Sneakers Collection by Brand – Jordan, Nike, LV | Ozy Sneakers</title>
-        <meta name="title" content="Sneakers Collection by Brand – Jordan, Nike, LV | Ozy Sneakers" />
-        <meta name="description" content="Browse Ozy Sneakers Pundri collection brand-wise - Jordan, Louis Vuitton, Nike, New Balance aur Onitsuka Tiger. Har brand ki premium aur genuine sneakers dukan pe try karke pao." />
+        <title>{seoPages.pages.shoes.title}</title>
+        <meta name="title" content={seoPages.pages.shoes.title} />
+        <meta name="description" content={seoPages.pages.shoes.description} />
         <meta name="keywords" content="Jordan shoes Pundri, Nike sneakers Kaithal, Louis Vuitton trainer India, New Balance shoes Haryana, Onitsuka Tiger Pundri" />
         <link rel="canonical" href={canonicalUrl("/shoes")} />
-        <meta property="og:title" content="Sneakers Collection by Brand – Jordan, Nike, LV | Ozy Sneakers" />
-        <meta property="og:description" content="Browse Ozy Sneakers Pundri collection brand-wise - Jordan, Louis Vuitton, Nike, New Balance aur Onitsuka Tiger." />
+        <meta property="og:title" content={seoPages.pages.shoes.title} />
+        <meta property="og:description" content={seoPages.pages.shoes.description} />
         <meta property="og:url" content={`${SITE_URL}/shoes`} />
         <meta property="og:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
-        <meta name="twitter:title" content="Sneakers Collection by Brand – Jordan, Nike, LV | Ozy Sneakers" />
-        <meta name="twitter:description" content="Browse Ozy Sneakers Pundri collection brand-wise - Jordan, Louis Vuitton, Nike, New Balance aur Onitsuka Tiger." />
+        <meta name="twitter:title" content={seoPages.pages.shoes.title} />
+        <meta name="twitter:description" content={seoPages.pages.shoes.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
       </Helmet>
       {/* Hero Banner */}

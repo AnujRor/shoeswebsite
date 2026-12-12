@@ -11,9 +11,19 @@ import product1 from "@assets/generated_images/product-1.webp";
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const { id } = params;
-  const { data: product, isLoading, error } = useGetProduct(Number(id));
+  const productId = Number(id);
+  const invalidProductId = !Number.isInteger(productId) || productId <= 0;
+  const { data: product, isLoading, error, refetch } = useGetProduct(productId, {
+    query: { enabled: !invalidProductId },
+  });
   const addToCart = useAddToCart();
   const { toast } = useToast();
+  const productMissing =
+    invalidProductId ||
+    (typeof error === "object" &&
+      error !== null &&
+      "status" in error &&
+      error.status === 404);
 
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [selectedColor, setSelectedColor] = useState<string>("");
@@ -27,15 +37,29 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
     );
   }
 
-  if (error || !product) {
+  if (invalidProductId || (!isLoading && (error || !product))) {
     return (
       <>
-        <Helmet>
-          <title>Product Not Found – Ozy Sneakers</title>
-          <meta name="robots" content="noindex, nofollow" />
-        </Helmet>
+        {productMissing && (
+          <Helmet>
+            <title>Product Not Found – Ozy Sneakers</title>
+            <meta name="robots" content="noindex, nofollow" />
+          </Helmet>
+        )}
         <div className="container mx-auto px-4 py-20 text-center">
-          <h2 className="text-3xl font-display font-bold uppercase mb-4">Product Not Found</h2>
+          <h2 className="text-3xl font-display font-bold uppercase mb-4">
+            {productMissing ? "Product Not Found" : "Product temporarily unavailable"}
+          </h2>
+          {!productMissing && (
+            <>
+              <p className="mb-6 text-muted-foreground">
+                Product details could not be loaded. Please try again.
+              </p>
+              <Button onClick={() => void refetch()} className="mb-6">
+                Try again
+              </Button>
+            </>
+          )}
           <Link href="/products" className="text-accent font-bold hover:underline">
             Return to Shop
           </Link>

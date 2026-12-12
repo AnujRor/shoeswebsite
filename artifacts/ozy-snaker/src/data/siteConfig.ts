@@ -3,7 +3,9 @@
  * Vercel frontend domain (prototype base), API on Render.
  */
 
-export const SITE_URL = "https://ozy-sneakers-frontend.vercel.app";
+import seoPages from "./seoPages.json";
+
+export const SITE_URL = seoPages.siteUrl;
 
 /**
  * Build an absolute canonical URL for a route path.

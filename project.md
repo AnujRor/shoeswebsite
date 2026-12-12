@@ -548,6 +548,7 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 **Kya kiya:**
 - Search Console live test mein `/products` Soft 404 ka cause mila: robots.txt API products, brands, aur categories ko block kar raha tha
 - Sirf in read-only API endpoints ko allow kiya; baaki `/api/` routes blocked rakhe
+- Production live test ke baad page indexable mila, lekin 4 product image resources `/api/assets/` ki wajah se blocked the; image path allow kiya
 - `pnpm` aur workspace TypeScript compiler available na hone ki wajah se typecheck nahi chal saka
 
-**Result:** Local robots rule update complete hai; production deploy aur Search Console live re-test pending hain.
+**Result:** Product page live test mein indexable hai. Indexing request daily quota se reject hui; asset rule deploy aur final live verification pending hain.

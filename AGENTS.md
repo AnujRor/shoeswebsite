@@ -699,8 +699,9 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 **Date:** 2026-12-12
 - Search Console live test ne `/products` ko Soft 404 dikhaya kyunki `robots.txt` Googlebot ko `/api/products`, `/api/brands`, aur `/api/categories` se rok raha tha
 - `robots.txt` mein in teen read-only endpoints ko explicitly allow kiya, jabki baaki `/api/` routes blocked rakhe
+- Production live test ab `/products` ko indexable dikhata hai; follow-up resource check mein `/api/assets/` ke chaar product images blocked mile, isliye image assets ke liye bhi allow rule add kiya
 - Full typecheck nahi chala: is machine par `pnpm` aur workspace TypeScript compiler available nahi hain
-- Production deploy aur Search Console live re-test abhi pending hain
+- Google indexing request daily quota ki wajah se reject hui; quota reset ke baad dobara request karni hogi
 
 ---
 *Yeh file living document hai — jab bhi project badle ya naya task ho, isi ko update karo.*

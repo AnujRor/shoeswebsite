@@ -1,5 +1,6 @@
 import { Router } from "express";
 import OpenAI from "openai";
+import { rateLimit } from "../middlewares/security";
 
 const router = Router();
 
@@ -32,20 +33,43 @@ Strict rules (rule 1 sabse zaroori hai, usse pehle kuch nahi):
 6. Hamesha Indian Hinglish mein jawab do — jaise dost baat karta hai, natural aur casual. Example: "Bhai", "yaar", "bilkul", "ekdum sahi", "koi baat nahi" jaisi expressions use karo.
 7. Greeting hamesha "Jai Shree Ram" se shuru karo agar pehli baar baat ho rahi ho.`;
 
-router.post("/chat", async (req, res) => {
+const MAX_HISTORY = 20;
+const MAX_CONTENT = 2000;
+
+type ChatMessage = { role: "user" | "assistant"; content: string };
+
+/**
+ * Only accept user/assistant turns from the browser (a "system" message from
+ * the client could override the price-hiding rules), and cap length so one
+ * request cannot burn a large amount of Groq tokens.
+ */
+function sanitizeMessages(input: unknown): ChatMessage[] {
+  if (!Array.isArray(input)) return [];
+  return input
+    .filter(
+      (m): m is ChatMessage =>
+        !!m &&
+        typeof m === "object" &&
+        (m.role === "user" || m.role === "assistant") &&
+        typeof m.content === "string" &&
+        m.content.trim().length > 0,
+    )
+    .slice(-MAX_HISTORY)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CONTENT) }));
+}
+
+router.post("/chat", rateLimit({ name: "chat", windowMs: 60 * 1000, max: 15 }), async (req, res) => {
+  const messages = sanitizeMessages((req.body as { messages?: unknown } | undefined)?.messages);
+  if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
+    res.status(400).json({ error: "messages array required" });
+    return;
+  }
+
+  // Stop streaming (and stop paying for tokens) if the visitor closes the chat.
+  const abort = new AbortController();
+  res.on("close", () => abort.abort());
+
   try {
-    const { messages } = req.body as {
-      messages: { role: "user" | "assistant"; content: string }[];
-    };
-
-    if (!Array.isArray(messages) || messages.length === 0) {
-      res.status(400).json({ error: "messages array required" });
-      return;
-    }
-
-    res.setHeader("Content-Type", "text/event-stream");
-    res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
 
     const stream = await getOpenAI().chat.completions.create({
       model: "openai/gpt-oss-120b",
@@ -55,7 +79,12 @@ router.post("/chat", async (req, res) => {
         ...messages,
       ],
       stream: true,
-    });
+    }, { signal: abort.signal });
+
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
+    res.flushHeaders();
 
     for await (const chunk of stream) {
       const content = chunk.choices[0]?.delta?.content;
@@ -67,7 +96,12 @@ router.post("/chat", async (req, res) => {
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
     res.end();
   } catch (err) {
+    if (abort.signal.aborted) return;
     console.error("Chat error:", err);
+    if (!res.headersSent) {
+      res.status(502).json({ error: "Kuch problem aayi, dobara try karein." });
+      return;
+    }
     res.write(`data: ${JSON.stringify({ error: "Kuch problem aayi, dobara try karein." })}\n\n`);
     res.end();
   }

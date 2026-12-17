@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { useGetProduct, useAddToCart } from "@workspace/api-client-react";
+import { useGetProduct, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
     query: { enabled: !invalidProductId },
   });
   const addToCart = useAddToCart();
+  const queryClient = useQueryClient();
   const { toast } = useToast();
   const productMissing =
     invalidProductId ||
@@ -88,10 +90,18 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         }
       },
       {
-        onSuccess: () => {
+        onSuccess: (updatedCart) => {
+          queryClient.setQueryData(getGetCartQueryKey(), updatedCart);
           toast({
             title: "Added to cart",
             description: `${product.name} has been added to your cart.`,
+          });
+        },
+        onError: () => {
+          toast({
+            title: "Cart mein add nahi hua",
+            description: "Thodi der baad dobara try karein ya WhatsApp par order karein.",
+            variant: "destructive",
           });
         }
       }
@@ -107,7 +117,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         <title>{product.name} | Ozy Sneakers Pundri Kaithal</title>
         <meta name="title" content={`${product.name} | Ozy Sneakers Pundri Kaithal`} />
         <meta name="description" content={`${product.name} at Ozy Sneakers Pundri Kaithal - genuine quality ${product.category} shoes. Visit our shoe shop in Pundri, Kaithal, Haryana.`} />
-        <meta name="keywords" content={`${product.name}, ${product.category} shoes, shoe shop Pundri Kaithal, Ozy Sneakers`} />
+        <meta name="keywords" content={`${product.name}, ${product.category} shoes, shoe shop Pundri Kaithal, ${product.name} Kaithal, shoes shop in Kaithal, Ozy Sneakers`} />
         <link rel="canonical" href={canonicalUrl(`/products/${product.id}`)} />
         <meta property="og:title" content={`${product.name} | Ozy Sneakers Pundri Kaithal`} />
         <meta property="og:description" content={`${product.name} at Ozy Sneakers Pundri Kaithal - genuine quality ${product.category} shoes.`} />
@@ -310,7 +320,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   {quantity}
                 </div>
                 <button 
-                  onClick={() => setQuantity(quantity + 1)}
+                  onClick={() => setQuantity(Math.min(20, quantity + 1))}
                   className="w-12 h-12 min-w-[44px] min-h-[44px] flex items-center justify-center border border-border bg-secondary/20 hover:bg-secondary/80 transition-colors font-mono font-bold text-xl"
                 >
                   +

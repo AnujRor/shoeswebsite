@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { rateLimit } from "../middlewares/security";
 
 const router = Router();
 
@@ -10,7 +11,7 @@ function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-router.post("/tts", async (req, res) => {
+router.post("/tts", rateLimit({ name: "tts", windowMs: 60 * 1000, max: 40 }), async (req, res) => {
   const apiKey = process.env.CARTESIA_API_KEY;
   if (!apiKey) {
     res.status(503).json({ error: "TTS service is not configured" });
@@ -29,7 +30,9 @@ router.post("/tts", async (req, res) => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
 
-      const resp = await fetch(CARTESIA_URL, {
+      let resp: globalThis.Response;
+      try {
+      resp = await fetch(CARTESIA_URL, {
         method: "POST",
         signal: controller.signal,
         headers: {
@@ -49,8 +52,9 @@ router.post("/tts", async (req, res) => {
           output_format: { container: "mp3", bit_rate: 128000, sample_rate: 44100 },
         }),
       });
-
-      clearTimeout(timer);
+      } finally {
+        clearTimeout(timer);
+      }
 
       if (resp.ok) {
         const audio = Buffer.from(await resp.arrayBuffer());

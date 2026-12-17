@@ -9,6 +9,7 @@ import {
   UpdateProductBody,
   DeleteProductParams,
 } from "@workspace/api-zod";
+import { requireAdmin } from "../middlewares/security";
 
 const router: IRouter = Router();
 
@@ -23,7 +24,11 @@ router.get("/products", async (req, res): Promise<void> => {
   const conditions = [];
   if (category) conditions.push(eq(productsTable.category, category));
   if (brand) conditions.push(eq(productsTable.brand, brand));
-  if (search) conditions.push(or(ilike(productsTable.name, `%${search}%`), ilike(productsTable.description ?? "", `%${search}%`)));
+  if (search) {
+    // Escape LIKE wildcards so user input is matched literally
+    const term = `%${search.slice(0, 100).replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    conditions.push(or(ilike(productsTable.name, term), ilike(productsTable.description, term)));
+  }
   if (minPrice != null) conditions.push(gte(productsTable.price, String(minPrice)));
   if (maxPrice != null) conditions.push(lte(productsTable.price, String(maxPrice)));
   if (inStock != null) conditions.push(eq(productsTable.inStock, inStock));
@@ -37,7 +42,7 @@ router.get("/products", async (req, res): Promise<void> => {
   res.json(products.map(formatProduct));
 });
 
-router.post("/products", async (req, res): Promise<void> => {
+router.post("/products", requireAdmin, async (req, res): Promise<void> => {
   const parsed = CreateProductBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -95,7 +100,7 @@ router.get("/products/:id", async (req, res): Promise<void> => {
   res.json(formatProduct(product));
 });
 
-router.patch("/products/:id", async (req, res): Promise<void> => {
+router.patch("/products/:id", requireAdmin, async (req, res): Promise<void> => {
   const params = UpdateProductParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -122,7 +127,7 @@ router.patch("/products/:id", async (req, res): Promise<void> => {
   res.json(formatProduct(product));
 });
 
-router.delete("/products/:id", async (req, res): Promise<void> => {
+router.delete("/products/:id", requireAdmin, async (req, res): Promise<void> => {
   const params = DeleteProductParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

@@ -713,3 +713,29 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 
 ---
 *Yeh file living document hai — jab bhi project badle ya naya task ho, isi ko update karo.*
+
+### 65. Kaithal local SEO — landing page + keywords + schema
+**Date:** 2026-12-17
+- User request: Kaithal mein "shoes shop" searches mein top aana — Kaithal location ke keywords research karke website mein lagane the
+- Naya landing page `/shoes-shop-kaithal` (`src/pages/KaithalShoesShop.tsx`): H1 "Shoes Shop in Kaithal", intro, collection categories, Kaithal district areas served, address/timing/tel links, 6 Kaithal FAQs (FAQPage + BreadcrumbList JSON-LD); App route + Footer Quick Link + sitemap (priority 0.95) + dono vercel.json rewrites + seoPages.json entry (prerender auto)
+- Titles/descriptions updated (Home, About, Contact, Collection, Products, index.html) Kaithal ke saath; Gallery title unchanged (task #64 rule); har page ke keywords Kaithal-focused; Home FAQ mein Kaithal question add
+- ShoeStore schema: addressRegion Haryana, postalCode 136026, geo, areaServed, hasMap, sameAs; self-serving aggregateRating/review hataya (Google policy risk); Organization sameAs mein wa.me ki jagah YouTube; index.html mein geo meta tags
+- SEO.md mein Kaithal keyword table + off-site checklist (Google Business Profile, reviews, citations)
+- Verify: prerender script standalone run — 10 pages (naya Kaithal page sahi title/canonical/H1); esbuild syntax check pass; full typecheck/build nahi chala (is machine par pnpm/node_modules nahi)
+
+### 66. Full code audit — backend security + frontend bug fixes
+**Date:** 2026-12-17
+- User request: poori website (frontend + backend) check karke kamiyan theek karni thi
+- **Cart sab visitors ka ek hi tha** (global table) — ab har browser ka apna cart: frontend random id localStorage (`ozy_cart_session`) mein rakhta hai aur `x-cart-session` header bhejta hai (`setDefaultHeader` naya export in `custom-fetch.ts`); `cart_items.session_id` column schema mein + API start pe idempotent `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` (alag db push ki zaroorat nahi)
+- **Customer data leak band**: `GET /api/store/stats` se `recentOrders` (naam/email/phone/address) hataya; `GET /api/orders` + `/orders/:id` ab admin-only
+- **Products POST/PATCH/DELETE bina login ke koi bhi kar sakta tha** → `requireAdmin` (`x-admin-key` = env `ADMIN_API_KEY`; env khaali ho toh locked) — naya `middlewares/security.ts`
+- **Orders**: price ab DB se (browser ka price trust nahi), productName asli naam, quantity 1–20, phone/email/address validation, order ke baad visitor ka cart khaali
+- **Cart**: quantity 1–20, out-of-stock aur galat size reject
+- **Contact email**: user input HTML-escape (email mein HTML/link injection band), subject newline strip, length/email validation, public response se emailConfig hataya, 5 req/15min rate limit
+- **Chat**: client se sirf user/assistant messages (system message se price rule todna band), last 20 msgs, 2000 chars cap, 15/min rate limit, visitor chat band kare toh Groq stream abort; error pe JSON 502
+- **TTS**: 40/min rate limit; timeout timer ab fetch fail pe bhi clear
+- **App**: trust proxy (sahi IP), x-powered-by off, body 100kb limit, JSON 404 for unknown /api routes, JSON error handler (stack trace leak nahi)
+- **Search**: LIKE wildcards (%/_) escape, 100 chars cap
+- **Frontend**: ChatBot SSE parser — network chunk beech mein tootne pe "Network error" aata tha (JSON.parse partial line) + Hindi/emoji chars toot-te the → line buffer + `decode(stream:true)` + `res.ok` check; ProductDetail add-to-cart onError toast + cart cache update; quantity max 20; Cart success text se jhootha "confirmation email sent" hataya; checkout phone 10 digits validation
+- `.env.example` mein `ADMIN_API_KEY` add
+- Verify: saari changed files esbuild syntax check pass; full typecheck/build nahi chala (is machine par pnpm/node_modules nahi)

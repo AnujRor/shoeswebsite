@@ -218,18 +218,42 @@ export function ChatBot() {
         body: JSON.stringify({ messages: newMessages }),
       });
 
-      const reader = res.body?.getReader();
-      const decoder = new TextDecoder();
+      if (!res.ok || !res.body) {
+        const msg =
+          res.status === 429
+            ? "Bahut saare messages aa gaye, thodi der baad try karein."
+            : "Kuch problem aayi, dobara try karein.";
+        setMessages((prev) => {
+          const updated = [...prev];
+          updated[updated.length - 1] = { role: "assistant", content: msg };
+          return updated;
+        });
+        return;
+      }
 
-      while (reader) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      /* network chunks can cut an SSE line (or a Hindi/emoji character) in half —
+         keep the incomplete tail and parse it with the next chunk */
+      let pending = "";
+      let finished = false;
+
+      while (!finished) {
         const { done, value } = await reader.read();
         if (done) break;
-        const chunk = decoder.decode(value);
-        const lines = chunk.split("\n");
+        pending += decoder.decode(value, { stream: true });
+        const lines = pending.split("\n");
+        pending = lines.pop() ?? "";
         for (const line of lines) {
           if (!line.startsWith("data: ")) continue;
-          const json = JSON.parse(line.slice(6));
+          let json: { content?: string; done?: boolean; error?: string };
+          try {
+            json = JSON.parse(line.slice(6));
+          } catch {
+            continue;
+          }
           if (json.done) {
+            finished = true;
             /* flush remaining buffer as final sentence */
             if (voiceOn && gen === generationRef.current) {
               const remaining = streamBufferRef.current.trim();
@@ -240,28 +264,31 @@ export function ChatBot() {
             break;
           }
           if (json.error) {
+            const errorText = json.error;
             setMessages((prev) => {
               const updated = [...prev];
               updated[updated.length - 1] = {
                 role: "assistant",
-                content: json.error,
+                content: errorText,
               };
               return updated;
             });
+            finished = true;
             break;
           }
           if (json.content) {
+            const piece = json.content;
             setMessages((prev) => {
               const updated = [...prev];
               updated[updated.length - 1] = {
                 role: "assistant",
-                content: updated[updated.length - 1].content + json.content,
+                content: updated[updated.length - 1].content + piece,
               };
               return updated;
             });
             /* accumulate for voice */
             if (voiceOn && gen === generationRef.current) {
-              streamBufferRef.current += json.content;
+              streamBufferRef.current += piece;
               flushToVoice(gen);
             }
           }

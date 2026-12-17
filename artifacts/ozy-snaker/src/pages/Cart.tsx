@@ -25,7 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 const checkoutSchema = z.object({
   customerName: z.string().min(2, "Name is required"),
   customerEmail: z.string().email("Invalid email address"),
-  customerPhone: z.string().min(5, "Phone number is required"),
+  customerPhone: z.string().refine((v) => v.replace(/\D/g, "").length >= 10, "Valid 10-digit phone number daalein"),
   address: z.string().min(5, "Address is required"),
   notes: z.string().optional(),
 });
@@ -68,7 +68,7 @@ export default function Cart() {
         </div>
         <h2 className="text-5xl font-display font-black uppercase italic mb-6">Order Secured</h2>
         <p className="text-xl text-muted-foreground mb-12">
-          Your kicks are locked in. We've sent a confirmation email with tracking details.
+          Your kicks are locked in. Hum jald hi aapko call ya WhatsApp karke order confirm karenge.
         </p>
         <Link href="/products" className="inline-flex items-center justify-center bg-accent text-white font-display font-bold uppercase tracking-wider px-8 py-4 hover:bg-primary transition-colors">
           Back to Shop
@@ -91,7 +91,7 @@ export default function Cart() {
   }
 
   const handleUpdateQuantity = (itemId: number, newQuantity: number) => {
-    if (newQuantity < 1) return;
+    if (newQuantity < 1 || newQuantity > 20) return;
     updateItem.mutate(
       { itemId, data: { quantity: newQuantity } },
       {

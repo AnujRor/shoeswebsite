@@ -17,6 +17,16 @@ const DEFAULT_JSON_ACCEPT = "application/json, application/problem+json";
 
 let _baseUrl: string | null = null;
 let _authTokenGetter: AuthTokenGetter | null = null;
+const _defaultHeaders = new Map<string, string>();
+
+/**
+ * Set a header sent with every request (e.g. the per-visitor cart session).
+ * Pass `null` to remove it. Headers passed explicitly to a request win.
+ */
+export function setDefaultHeader(name: string, value: string | null): void {
+  if (value == null) _defaultHeaders.delete(name.toLowerCase());
+  else _defaultHeaders.set(name.toLowerCase(), value);
+}
 
 /**
  * Set a base URL that is prepended to every relative request URL
@@ -335,7 +345,11 @@ export async function customFetch<T = unknown>(
     throw new TypeError(`customFetch: ${method} requests cannot have a body.`);
   }
 
-  const headers = mergeHeaders(isRequest(input) ? input.headers : undefined, headersInit);
+  const headers = mergeHeaders(
+    Object.fromEntries(_defaultHeaders),
+    isRequest(input) ? input.headers : undefined,
+    headersInit,
+  );
 
   if (
     typeof init.body === "string" &&

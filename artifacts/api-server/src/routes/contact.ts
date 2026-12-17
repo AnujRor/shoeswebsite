@@ -4,6 +4,19 @@ import { Resend } from "resend";
 import { db, contactsTable } from "@workspace/db";
 import { SubmitContactBody } from "@workspace/api-zod";
 import { logger } from "../lib/logger";
+import { rateLimit } from "../middlewares/security";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Escape user input before putting it into the notification email HTML. */
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const router: IRouter = Router();
 
@@ -26,13 +39,20 @@ const ownerEmail = Array.from(new Set([...ALWAYS_NOTIFY, ...envRecipients]));
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-function emailHtml(data: {
+function emailHtml(raw: {
   name: string;
   email: string;
   phone?: string | null;
   subject?: string | null;
   message: string;
 }) {
+  const data = {
+    name: esc(raw.name),
+    email: esc(raw.email),
+    phone: raw.phone ? esc(raw.phone) : null,
+    subject: raw.subject ? esc(raw.subject) : null,
+    message: esc(raw.message),
+  };
   return `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#111;color:#fff;border-radius:8px;">
       <h2 style="color:#ff5c00;margin-top:0;">New Message on Ozy Sneakers</h2>
@@ -78,7 +98,7 @@ async function sendViaGmail(data: {
       from: `"Ozy Sneakers Contact" <${user}>`,
       to: ownerEmail,
       replyTo: data.email,
-      subject: `New Contact: ${data.subject ?? "No Subject"} — from ${data.name}`,
+      subject: `New Contact: ${data.subject ?? "No Subject"} — from ${data.name}`.replace(/[\r\n]+/g, " "),
       html: emailHtml(data),
     });
     logger.info({ to: ownerEmail }, "Contact email sent via Gmail SMTP");
@@ -123,10 +143,24 @@ router.get("/contact/config", (_req, res): void => {
   });
 });
 
-router.post("/contact", async (req, res): Promise<void> => {
+router.post(
+  "/contact",
+  rateLimit({ name: "contact", windowMs: 15 * 60 * 1000, max: 5 }),
+  async (req, res): Promise<void> => {
   const parsed = SubmitContactBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+  const { name, email, message } = parsed.data;
+  if (
+    name.trim().length < 2 || name.length > 100 ||
+    !EMAIL_PATTERN.test(email.trim()) || email.length > 200 ||
+    message.trim().length < 2 || message.length > 5000 ||
+    (parsed.data.subject?.length ?? 0) > 200 ||
+    (parsed.data.phone?.length ?? 0) > 20
+  ) {
+    res.status(400).json({ error: "Please check your name, email and message." });
     return;
   }
 
@@ -151,12 +185,6 @@ router.post("/contact", async (req, res): Promise<void> => {
   res.json({
     success: true,
     message: "Thank you for contacting Ozy Sneakers! We will get back to you soon.",
-    emailConfig: {
-      gmailUserSet,
-      gmailPassSet,
-      resendKeySet: Boolean(process.env.RESEND_API_KEY),
-      recipients: ownerEmail.length,
-    },
   });
   logger.info({ gmailUserSet, gmailPassSet }, "contact email config on server");
 
@@ -177,6 +205,7 @@ router.post("/contact", async (req, res): Promise<void> => {
   })().catch((err) => {
     logger.error({ err }, "All email notification channels failed");
   });
-});
+  },
+);
 
 export default router;

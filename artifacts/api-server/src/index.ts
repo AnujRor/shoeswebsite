@@ -19,6 +19,20 @@ for (const key of ["GMAIL_USER", "GMAIL_APP_PASSWORD"] as const) {
 
 import app from "./app";
 import { logger } from "./lib/logger";
+import { pool } from "@workspace/db";
+
+// Idempotent schema upgrade: per-visitor carts (task #66). Safe to run on
+// every start; no-op once the column exists.
+try {
+  await pool.query(
+    "ALTER TABLE cart_items ADD COLUMN IF NOT EXISTS session_id text NOT NULL DEFAULT ''",
+  );
+  await pool.query(
+    "CREATE INDEX IF NOT EXISTS cart_items_session_id_idx ON cart_items (session_id)",
+  );
+} catch (err) {
+  logger.error({ err }, "Cart session column migration failed");
+}
 
 // On Replit PORT is injected automatically.
 // Locally it falls back to 3000.

@@ -1,40 +1,26 @@
 import { Router, type IRouter } from "express";
-import { eq } from "drizzle-orm";
+import { count } from "drizzle-orm";
 import { db, productsTable, ordersTable, categoriesTable, brandsTable } from "@workspace/db";
 
 const router: IRouter = Router();
 
 router.get("/store/stats", async (_req, res): Promise<void> => {
-  const [products, orders, categories, brands] = await Promise.all([
+  const [products, [orderCount], categories, brands] = await Promise.all([
     db.select().from(productsTable),
-    db.select().from(ordersTable).orderBy(ordersTable.createdAt),
+    db.select({ value: count() }).from(ordersTable),
     db.select().from(categoriesTable),
     db.select().from(brandsTable),
   ]);
 
-  const recentOrders = orders.slice(-5).reverse().map((o) => ({
-    ...o,
-    total: parseFloat(o.total),
-    createdAt: o.createdAt.toISOString(),
-    items: (o.items as Array<{
-      id: number;
-      productId: number;
-      productName: string;
-      price: number;
-      size: string;
-      color: string | null;
-      quantity: number;
-    }>),
-  }));
-
   res.json({
     totalProducts: products.length,
-    totalOrders: orders.length,
+    totalOrders: orderCount?.value ?? 0,
     totalBrands: brands.length,
     totalCategories: categories.length,
     featuredCount: products.filter((p) => p.isFeatured).length,
     newArrivalsCount: products.filter((p) => p.isNewArrival).length,
-    recentOrders,
+    // recentOrders intentionally omitted: this endpoint is public and orders
+    // contain customer personal data (name, email, phone, address).
   });
 });
 

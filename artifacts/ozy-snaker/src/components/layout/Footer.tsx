@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Gallery", path: "/gallery" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
+  { label: "Shoes Shop Kaithal", path: "/shoes-shop-kaithal" },
 ];
 
 const WHATSAPP_NUMBER = "917900051580";
@@ -51,7 +52,7 @@ export function Footer() {
             </Link>
             <p className="text-primary-foreground/70 text-lg leading-relaxed font-medium">
               Premium sports sneakers for athletes and enthusiasts.
-              Ozy Sneakers — shoe shop in Pundri, Kaithal, Haryana.
+              Ozy Sneakers — shoes shop in Pundri, District Kaithal, Haryana. Kaithal, Cheeka, Kalayat aur aas-paas ke customers ke liye.
               Genuine Nike, Jordan, New Balance, Onitsuka Tiger.
             </p>
           </div>

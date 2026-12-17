@@ -69,7 +69,7 @@ export default function ShoesCategory() {
         <title>{seoPages.pages.shoes.title}</title>
         <meta name="title" content={seoPages.pages.shoes.title} />
         <meta name="description" content={seoPages.pages.shoes.description} />
-        <meta name="keywords" content="Jordan shoes Pundri, Nike sneakers Kaithal, Louis Vuitton trainer India, New Balance shoes Haryana, Onitsuka Tiger Pundri" />
+        <meta name="keywords" content="Jordan shoes Kaithal, Nike shoes Kaithal, branded sneakers Kaithal, Louis Vuitton sneakers Kaithal, New Balance shoes Kaithal, Onitsuka Tiger Kaithal, Jordan shoes Pundri, sneakers collection Kaithal" />
         <link rel="canonical" href={canonicalUrl("/shoes")} />
         <meta property="og:title" content={seoPages.pages.shoes.title} />
         <meta property="og:description" content={seoPages.pages.shoes.description} />

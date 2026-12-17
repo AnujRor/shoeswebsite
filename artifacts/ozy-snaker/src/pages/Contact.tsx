@@ -96,7 +96,7 @@ export default function Contact() {
         <title>{seoPages.pages.contact.title}</title>
         <meta name="title" content={seoPages.pages.contact.title} />
         <meta name="description" content={seoPages.pages.contact.description} />
-        <meta name="keywords" content="shoe shop number, dukan ka address, WhatsApp order shoes, shoe shop contact Pundri" />
+        <meta name="keywords" content="shoes shop Kaithal contact number, shoe shop address Kaithal, shoe shop Pundri number, WhatsApp order shoes Kaithal, shoes shop near me Kaithal, Ozy Sneakers address" />
         <link rel="canonical" href={canonicalUrl("/contact")} />
         <meta property="og:title" content={seoPages.pages.contact.title} />
         <meta property="og:description" content={seoPages.pages.contact.description} />

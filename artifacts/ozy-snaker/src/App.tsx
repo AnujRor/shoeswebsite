@@ -24,6 +24,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const ShoesCategory = lazy(() => import('./pages/ShoesCategory'));
 const Gallery = lazy(() => import('./pages/Gallery'));
+const KaithalShoesShop = lazy(() => import('./pages/KaithalShoesShop'));
 
 const queryClient = new QueryClient();
 
@@ -49,6 +50,7 @@ function Router() {
           <Route path="/gallery" component={Gallery} />
           <Route path="/cart" component={Cart} />
           <Route path="/contact" component={Contact} />
+          <Route path="/shoes-shop-kaithal" component={KaithalShoesShop} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>

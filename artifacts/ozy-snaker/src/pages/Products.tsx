@@ -53,7 +53,7 @@ export default function Products() {
         <title>{seoPages.pages.shopAll.title}</title>
         <meta name="title" content={seoPages.pages.shopAll.title} />
         <meta name="description" content={seoPages.pages.shopAll.description} />
-        <meta name="keywords" content="sneakers available Pundri, sports shoes catalog, buy sneakers Kaithal, shoe filter brand category, full shoe collection Pundri" />
+        <meta name="keywords" content="sports shoes Kaithal, running shoes Kaithal, casual sneakers Kaithal, buy sneakers Kaithal, sneakers available Pundri, gym shoes Kaithal, men shoes Kaithal" />
         <link rel="canonical" href={canonicalUrl("/products")} />
         <meta property="og:title" content={seoPages.pages.shopAll.title} />
         <meta property="og:description" content={seoPages.pages.shopAll.description} />

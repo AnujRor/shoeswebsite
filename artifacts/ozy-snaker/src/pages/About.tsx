@@ -35,7 +35,7 @@ export default function About() {
         <title>{seoPages.pages.about.title}</title>
         <meta name="title" content={seoPages.pages.about.title} />
         <meta name="description" content={seoPages.pages.about.description} />
-        <meta name="keywords" content="bharosemand shoe dukan, genuine shoes Kaithal, achhi dukan shoes ki" />
+        <meta name="keywords" content="shoes shop Kaithal, bharosemand shoe dukan Kaithal, genuine shoes Kaithal, Pundri shoe shop, achhi dukan shoes ki, sneaker store Kaithal district" />
         <link rel="canonical" href={canonicalUrl("/about")} />
         <meta property="og:title" content={seoPages.pages.about.title} />
         <meta property="og:description" content={seoPages.pages.about.description} />

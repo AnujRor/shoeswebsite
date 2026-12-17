@@ -39,6 +39,10 @@
       "destination": "/shoes.html"
     },
     {
+      "source": "/shoes-shop-kaithal",
+      "destination": "/shoes-shop-kaithal.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

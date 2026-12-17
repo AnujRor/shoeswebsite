@@ -38,6 +38,10 @@ const googleReviewUrl = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";
 
 const frequentlyAskedQuestions = [
   {
+    question: "Kaithal mein best shoes shop kaun si hai?",
+    answer: "Ozy Sneakers Kaithal district ki ek popular shoes shop hai jo Pundri (Habri Road, Gaushala Market) mein hai. Kaithal city, Cheeka, Kalayat aur aas-paas ke customers yahan sports shoes, running shoes, casual aur branded sneakers try karke kharidte hain.",
+  },
+  {
     question: "Pundri mein best sneakers shop kaun si hai?",
     answer: "Ozy Sneakers Pundri, Haryana ki ek popular sneaker shop hai. Yahan latest designs, alag-alag sizes aur budget wale rates mein sneakers milte hain. Aap shop par aakar khud pehen kar check kar sakte ho.",
   },
@@ -288,7 +292,7 @@ export default function Home() {
         <title>{seoPages.pages.home.title}</title>
         <meta name="title" content={seoPages.pages.home.title} />
         <meta name="description" content={seoPages.pages.home.description} />
-        <meta name="keywords" content="shoes shop near me, juta dukan Pundri, shoe shop Kaithal, sneakers wali dukan, sasty shoes Kaithal, shoes ki dukan" />
+        <meta name="keywords" content="shoes shop in Kaithal, best shoes shop in Kaithal, sneaker shop Kaithal, shoes shop near me, shoes shop Pundri, juta dukan Kaithal, joote ki dukan Pundri, sports shoes Kaithal, branded shoes Kaithal, Nike shoes Kaithal, running shoes Kaithal, sasti shoes Kaithal" />
         <link rel="canonical" href={canonicalUrl("/")} />
         <meta property="og:title" content={seoPages.pages.home.title} />
         <meta property="og:description" content={seoPages.pages.home.description} />
@@ -309,91 +313,32 @@ export default function Home() {
               "@type": "PostalAddress",
               "streetAddress": "Gaushala Market, Jashan Complex, Habri Road",
               "addressLocality": "Pundri",
-              "addressRegion": "Kaithal",
+              "addressRegion": "Haryana",
+              "postalCode": "136026",
               "addressCountry": "IN"
             },
-            "description": "Ozy Sneakers is a men's footwear shop in Pundri, Kaithal, Haryana offering sports shoes, running shoes, casual sneakers, sandals and branded sneaker styles.",
-            "openingHours": ["Mo-Su 08:00-20:30"],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.9",
-              "bestRating": "5",
-              "reviewCount": "512"
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 29.7636154,
+              "longitude": 76.5649948
             },
-            "review": [
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Amandeep Singh" },
-                "reviewBody": "Shop mein aake teen pairs try kiye, bhaiya ne bina jaldi sab dikhaya. AF1 final kiya — fit ekdum sahi aur original bill ke saath mila.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Rohit Kumar" },
-                "reviewBody": "Mexico 66 pehan ke ghar tak aaya, pair mein hi comfort samajh aa gaya. Itni variety Ratia mein kahin aur nahi milti.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Neha Sharma" },
-                "reviewBody": "Bhai ke sneakers lene gayi thi, apne liye bhi white pair le aayi. Kitna bhi try kar lo, koi bura nahi maanta wahan.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Arjun Malhotra" },
-                "reviewBody": "Court wale grippy shoes sirf yahan mile. Pair foot mein try karke lena hi alag maza deta hai, online pe yeh kahan hota.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Priya Verma" },
-                "reviewBody": "Do runners compare karke liya — cushioning ka farak try karne par hi pata chalta hai. Morning runs ab maza dete hain.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Kunal Bisht" },
-                "reviewBody": "Dost ne bataya tha is shop ke baare mein. Box kholte hi fresh original maal ka pata chal gaya — first copy ki tension khatam.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Sneha Gupta" },
-                "reviewBody": "Har visit pe naye designs milte hain. Dost poochtin hain kahan se liya — seedha OZY ka naam bata deti hoon.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Vikram Chauhan" },
-                "reviewBody": "Market mein first copy bhara pada hai. Yahan teen baar liya, har baar original nikla. Ab poora bharosa hai.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Ishita Rana" },
-                "reviewBody": "Size ka doubt tha, par try karke lene se pehli baar mein perfect fit mil gaya. Online shopping mein yeh luck kabhi nahi lagta.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Harpreet Brar" },
-                "reviewBody": "Gym ke liye training pair liya. Ankle support pehan ke hi farak samajh aata hai — sahi decision thi.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Divya Nair" },
-                "reviewBody": "Rates decent hain aur collection badiya. Apne liye ek pair, ghar walon ke liye do jodiyan utha layi.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              },
-              {
-                "@type": "Review",
-                "author": { "@type": "Person", "name": "Mohit Kashyap" },
-                "reviewBody": "Do saal se yahin se leta hoon, kabhi nirash nahi hua. Ab toh mere dost-log shop ka address pooch rahe hain.",
-                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-              }
-            ]
+            "hasMap": "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99",
+            "areaServed": [
+              { "@type": "City", "name": "Kaithal" },
+              { "@type": "City", "name": "Pundri" },
+              { "@type": "City", "name": "Cheeka" },
+              { "@type": "City", "name": "Kalayat" },
+              { "@type": "City", "name": "Rajound" },
+              { "@type": "City", "name": "Siwan" },
+              { "@type": "City", "name": "Guhla" },
+              { "@type": "AdministrativeArea", "name": "Kaithal district, Haryana" }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/ozy_sneakers",
+              "https://www.youtube.com/@OzySneakers1223"
+            ],
+            "description": "Ozy Sneakers is a men's shoes shop in Pundri, Kaithal district, Haryana, serving customers from Kaithal city and nearby towns, offering sports shoes, running shoes, casual sneakers, sandals and branded sneaker styles.",
+            "openingHours": ["Mo-Su 08:00-20:30"]
           })}
         </script>
         <script type="application/ld+json">
@@ -405,7 +350,7 @@ export default function Home() {
             "logo": "https://ozy-sneakers-frontend.vercel.app/og-image.webp",
             "sameAs": [
               "https://www.instagram.com/ozy_sneakers",
-              "https://wa.me/917900051580"
+              "https://www.youtube.com/@OzySneakers1223"
             ]
           })}
         </script>

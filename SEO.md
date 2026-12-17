@@ -63,3 +63,21 @@ Descriptive alt text (shoe type + "Ozy Sneakers Pundri Kaithal") — in files:
 
 ## Note (SPA limitation)
 Yeh **client-side SPA** hai — meta tags browser mein JS run hone ke baad render hote hain. Google aur modern crawlers JS render kar lete hain, isliye SEO dikhega. Koi SSR (server-side rendering) nahi hai; agar aur solid SEO chahiye toh prerender/SSG option hai.
+
+## Kaithal Local Keywords (Task #65 — 2026-12-17)
+**Target:** "shoes shop in Kaithal" type searches mein top aana. Shop Pundri (District Kaithal) mein hai.
+
+**Landing page:** `/shoes-shop-kaithal` (`KaithalShoesShop.tsx`) — H1 "Shoes Shop in Kaithal", areas served, FAQ (FAQPage schema), BreadcrumbList schema. Footer se har page par linked.
+
+| Priority | Keywords |
+|----------|----------|
+| Primary | shoes shop in Kaithal, best shoes shop in Kaithal, sneaker shop Kaithal, shoes shop near me |
+| Brand + city | Nike shoes Kaithal, Jordan shoes Kaithal, branded shoes Kaithal, New Balance shoes Kaithal, Onitsuka Tiger Kaithal |
+| Category + city | sports shoes Kaithal, running shoes Kaithal, casual sneakers Kaithal, gym shoes Kaithal, men shoes Kaithal |
+| Hinglish | juta dukan Kaithal, joote ki dukan Pundri, sasti shoes Kaithal |
+| Nearby towns | Pundri, Cheeka, Kalayat, Rajound, Siwan, Guhla, Habri, Dhand, Kaul, Fatehpur |
+
+**Schema:** ShoeStore mein `geo`, `postalCode 136026`, `addressRegion Haryana`, `areaServed` (Kaithal + nearby towns), `hasMap`, `sameAs` (Instagram/YouTube).
+**Removed:** ShoeStore ka `aggregateRating` + `review` — Google LocalBusiness ke self-serving reviews ko rich result nahi deta aur manual action ka risk hai. Asli ratings Google Business Profile se aati hain.
+
+**Off-site (sabse zaroori, code se nahi hota):** Google Business Profile complete (category "Shoe store", Kaithal service areas, photos, weekly posts), customers se Google reviews jinme "Kaithal"/"sneakers" naturally aaye, Justdial/IndiaMART/Sulekha par same NAP (name, address, phone), Instagram/YouTube bio mein website link.

@@ -588,3 +588,12 @@ gba(220,38,38) site ke infrared orange #ff5c00 se match nahi karta tha
 - **Frontend**: ChatBot SSE parser — network chunk beech mein tootne pe "Network error" aata tha (JSON.parse partial line) + Hindi/emoji chars toot-te the → line buffer + `decode(stream:true)` + `res.ok` check; ProductDetail add-to-cart onError toast + cart cache update; quantity max 20; Cart success text se jhootha "confirmation email sent" hataya; checkout phone 10 digits validation
 - `.env.example` mein `ADMIN_API_KEY` add
 - Verify: saari changed files esbuild syntax check pass; full typecheck/build nahi chala (is machine par pnpm/node_modules nahi)
+
+### 67. Desktop + mobile speed optimization (Lighthouse)
+**Date:** 2026-12-17
+- Live Lighthouse (pehle): mobile **21**, desktop **57** — TBT 11.6s, CLS 0.30, 3.4 MB page
+- Causes: mobile par pehle desktop hero image load hoti thi (useIsMobile pehle false), slideshow ki state Home mein thi to har 2.5s poora Home re-render, mobile video `preload=auto` turant 686KB, Maps iframe + footer/review background images turant load, review cards pe `backdrop-blur` moving marquee mein, offscreen infinite animations chalti rehti, Suspense fallback chhota tha to footer shift (CLS)
+- Fixes: hero `<picture>` (mobile/desktop source) + stable `public/hero-mobile.webp`/`hero-desktop.webp` + index.html media-wise preload (galat og-image preload hataya); `ShowcaseBackground` alag component (video/slides sirf section dikhne par, slideshow offscreen pause); `LazyMap` (iframe paas aane par); footer/reviews/review-card backgrounds `<img loading=lazy>`; review cards se backdrop-blur + 48 motion observers hataye (CSS hover); particles + Google ripple CSS animations; `.anim-paused` — marquee/classics/reviews offscreen pause; Home eager import (extra chunk round-trip hataya); Suspense fallback min-h-screen; classics imgs width/height; ChatBot eye-tracking rAF throttle
+- Pehle se chala aa raha ProductDetail type error (queryKey missing + narrowing) bhi fix — ab `pnpm run typecheck` poora green
+- Local same-condition Lighthouse (old → new): mobile 21 → 35–69 (is machine ka software GPU score ko upar-neeche karta hai), bytes 3.4 MB → 677 KB, CLS 0.30 → 0; desktop 41 → 71–84, TBT 2.2s → 0.26–0.44s, bytes 2.6 MB → 770 KB
+- Local Windows par `npx pnpm@10 install` se dependencies install ho gayi — ab typecheck/build yahin chal sakta hai

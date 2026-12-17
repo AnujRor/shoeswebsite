@@ -34,6 +34,88 @@ import timeBg3 from "@assets/Gemini_Generated_Image_imaaudimaaudimaa_17860444557
 
 const hotDropImages = [timeBg1, timeBg2, timeBg3];
 
+/**
+ * Showcase background: mobile pe video, desktop pe 3-image slideshow.
+ * Alag component hai taaki har 2.5s slide badalne par poora Home page
+ * re-render na ho, aur video/images tabhi load hon jab section paas aaye.
+ */
+function ShowcaseBackground({ isMobile }: { isMobile: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { once: true, margin: "0px" });
+  const visible = useInView(ref, { margin: "100px 0px" });
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    if (isMobile || !visible) return;
+    const timer = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % hotDropImages.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, [isMobile, visible]);
+
+  return (
+    <div ref={ref} className="absolute inset-0 z-0 bg-black">
+      {near && isMobile && (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src={shopVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      )}
+      {near && !isMobile && (
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={slideIndex}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+            style={{
+              backgroundImage: `url(${hotDropImages[slideIndex]})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+        </AnimatePresence>
+      )}
+    </div>
+  );
+}
+
+/** Infinite CSS animations ko tab pause karo jab section screen par na ho (GPU ka kaam bachta hai). */
+function useAnimationsWhenVisible<T extends HTMLElement = HTMLElement>() {
+  const ref = useRef<T>(null);
+  const visible = useInView(ref, { margin: "100px 0px" });
+  return { ref, pausedClass: visible ? "" : " anim-paused" };
+}
+
+/** Google Map iframe tabhi load hota hai jab user us section ke paas scroll kare. */
+function LazyMap() {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { once: true, margin: "200px 0px" });
+  return (
+    <div ref={ref} className="w-full h-[300px] sm:h-[400px] md:h-[500px] overflow-hidden bg-neutral-100">
+      {near && (
+        <iframe
+          src="https://maps.google.com/maps?q=29.7636154,76.5649948&z=16&hl=en&output=embed"
+          width="100%"
+          height="100%"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Ozy Sneakers Shop Location"
+        />
+      )}
+    </div>
+  );
+}
+
 const googleReviewUrl = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";
 
 const frequentlyAskedQuestions = [
@@ -161,8 +243,9 @@ const customerReviewsRow2: CustomerReview[] = [
 ];
 
 // Image imports
-import heroBg from "@assets/file_000000003a8481faa411ec2156d92906_1784783072991.webp";
-import shopHeroImg from "@assets/best-shoes-shop.webp";
+// Hero images public/ folder se (stable URL) — index.html inhe turant preload karta hai
+const HERO_DESKTOP = "/hero-desktop.webp";
+const HERO_MOBILE = "/hero-mobile.webp";
 import statsBg from "@assets/image_1784883327092.webp";
 import catRunning from "@assets/generated_images/cat-running.webp";
 import catBasketball from "@assets/generated_images/cat-basketball.webp";
@@ -226,16 +309,12 @@ export default function Home() {
   const { data: bestSellers } = useListBestSellers();
   const { data: stats } = useGetStoreStats();
   const isMobile = useIsMobile();
+  const marqueeAnim = useAnimationsWhenVisible<HTMLDivElement>();
+  const classicsAnim = useAnimationsWhenVisible();
+  const reviewsAnim = useAnimationsWhenVisible();
 
   const fallbacks = [product1, product2, product3];
 
-  const [slideIndex, setSlideIndex] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIndex(i => (i + 1) % hotDropImages.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, []);
 
   const timeSlot = useMemo(() => {
     const hour = new Date().getHours();
@@ -389,14 +468,15 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[95vh] min-h-[500px] sm:min-h-[600px] w-full flex items-end bg-black overflow-hidden">
         {/* Hero background — mobile pe shop photo, baaki devices pe existing hero image */}
-        <img
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-          src={isMobile ? shopHeroImg : heroBg}
-          alt="Ozy Sneakers shop hero image, Pundri Kaithal"
-          style={{ objectPosition: isMobile ? 'center' : 'top center' }}
-          decoding="async"
-          fetchPriority="high"
-        />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={HERO_MOBILE} />
+          <img
+            className="absolute inset-0 z-0 h-full w-full object-cover object-center md:object-top"
+            src={HERO_DESKTOP}
+            alt="Ozy Sneakers shop hero image, Pundri Kaithal"
+            fetchPriority="high"
+          />
+        </picture>
         <div className="absolute inset-0 z-10" style={{ background: 'linear-gradient(to top, black 35%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.15) 100%)' }} />
         
         <div className="container mx-auto px-4 md:px-6 relative z-20 pb-6">
@@ -421,7 +501,7 @@ export default function Home() {
 
       {/* Marquee */}
       <div className="bg-white text-black py-6 border-y-8 border-black overflow-hidden relative z-30">
-        <div className="marquee-container">
+        <div ref={marqueeAnim.ref} className={`marquee-container${marqueeAnim.pausedClass}`}>
           <div className="marquee-content font-display font-black text-xl md:text-3xl uppercase tracking-widest italic flex gap-8 md:gap-12">
             <span>Ozy Snaker</span>
             <span>//</span>
@@ -444,34 +524,8 @@ export default function Home() {
 
       {/* Time-Based Showcase */}
       <section className="py-24 md:py-40 relative overflow-hidden">
-        {/* Looping slideshow background — mobile pe video, desktop pe 3 images */}
-        {isMobile ? (
-          <video
-            className="absolute inset-0 z-0 h-full w-full object-cover"
-            src={shopVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
-        ) : (
-          <AnimatePresence mode="sync">
-            <motion.div
-              key={slideIndex}
-              className="absolute inset-0 z-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1 }}
-              style={{
-                backgroundImage: `url(${hotDropImages[slideIndex]})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            />
-          </AnimatePresence>
-        )}
+        {/* Looping background — mobile pe video, desktop pe 3 images (lazy) */}
+        <ShowcaseBackground isMobile={isMobile} />
         <div className="absolute inset-0 z-0 bg-black/60" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div 
@@ -578,7 +632,7 @@ export default function Home() {
       </section>
 
       {/* Brand Legacy / Best Sellers */}
-      <section className="relative py-24 md:py-40 overflow-hidden">
+      <section ref={classicsAnim.ref} className={`relative py-24 md:py-40 overflow-hidden${classicsAnim.pausedClass}`}>
         {/* Looping infinite scroll strip as background */}
         <div className="absolute inset-0 overflow-hidden">
           <div
@@ -598,6 +652,8 @@ export default function Home() {
                   src={img}
                   alt={`Classic shoes ${(i % classicsImages.length) + 1} - Ozy Sneakers Pundri Kaithal`}
                   className="w-full h-full object-cover"
+                  width={384}
+                  height={480}
                   draggable={false}
                   loading="lazy"
                   decoding="async"
@@ -641,18 +697,7 @@ export default function Home() {
           <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight mb-8 italic">
             Find <span className="text-accent">Us</span>
           </h2>
-          <div className="w-full h-[300px] sm:h-[400px] md:h-[500px] overflow-hidden">
-            <iframe
-              src="https://maps.google.com/maps?q=29.7636154,76.5649948&z=16&hl=en&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Ozy Sneakers Shop Location"
-            />
-          </div>
+          <LazyMap />
           <a
             href="https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99"
             target="_blank"
@@ -724,15 +769,15 @@ export default function Home() {
       </section>
 
       {/* Customer Reviews */}
-      <section id="reviews" className="relative overflow-hidden border-t border-border bg-[#0a0a0a] py-20 md:py-28">
+      <section ref={reviewsAnim.ref} id="reviews" className={`relative overflow-hidden border-t border-border bg-[#0a0a0a] py-20 md:py-28${reviewsAnim.pausedClass}`}>
         {/* Background image with heavy dark overlay */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: `url(${statsBg})`,
-            backgroundPosition: 'center',
-            backgroundSize: 'cover',
-          }}
+        <img
+          src={statsBg}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -751,16 +796,15 @@ export default function Home() {
         {/* Floating particles */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {[...Array(6)].map((_, i) => (
-            <motion.div
+            <div
               key={i}
-              className="absolute h-1 w-1 rounded-full bg-white/20"
-              style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }}
-              animate={{
-                y: [-20, 20, -20],
-                opacity: [0.2, 0.6, 0.2],
-                scale: [1, 1.5, 1],
+              className="review-particle absolute h-1 w-1 rounded-full bg-white/20"
+              style={{
+                left: `${15 + i * 15}%`,
+                top: `${20 + (i % 3) * 25}%`,
+                animationDuration: `${3 + i * 0.5}s`,
+                animationDelay: `${i * 0.3}s`,
               }}
-              transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
             />
           ))}
         </div>
@@ -801,28 +845,19 @@ export default function Home() {
                 >
                   {[0, 1].map((copy) => (
                     <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
-                      {row.items.map((review, index) => (
-                        <motion.article
+                      {row.items.map((review) => (
+                        <article
                           key={`${review.name}-${copy}`}
-                          initial={{ opacity: 0, y: 40 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.6,
-                            delay: Math.min(index * 0.08, 0.4),
-                            ease: [0.25, 0.46, 0.45, 0.94],
-                          }}
-                          whileHover={{ y: -6, scale: 1.02 }}
-                          className="group relative flex w-[250px] shrink-0 flex-col overflow-hidden border border-white/15 bg-white/5 p-4 backdrop-blur-sm transition-colors duration-300 hover:border-white/40 hover:bg-white/[0.07] sm:w-[290px]"
+                          className="group relative flex w-[250px] shrink-0 flex-col overflow-hidden border border-white/15 bg-white/5 p-4 transition duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/40 hover:bg-white/[0.07] sm:w-[290px]"
                         >
                           {/* Product image background */}
-                          <div
-                            className="pointer-events-none absolute inset-0"
-                            style={{
-                              backgroundImage: `url(${review.image})`,
-                              backgroundSize: "cover",
-                              backgroundPosition: "center",
-                            }}
+                          <img
+                            src={review.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
+                            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                           />
                           <div
                             className="pointer-events-none absolute inset-0"
@@ -838,7 +873,7 @@ export default function Home() {
                           <p className="relative z-10 mt-3 border-t border-white/10 pt-3 font-display text-sm font-bold uppercase tracking-wide text-white">
                             — {review.name}
                           </p>
-                        </motion.article>
+                        </article>
                       ))}
                     </div>
                   ))}
@@ -856,11 +891,10 @@ export default function Home() {
             >
               <div className="relative mx-auto flex h-[52px] w-[52px] items-center justify-center bg-white">
                 {[0, 1].map((i) => (
-                  <motion.span
+                  <span
                     key={i}
-                    className="absolute inset-0 border border-accent/70"
-                    animate={{ scale: [1, 2], opacity: [0.7, 0] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeOut", delay: i * 1.5 }}
+                    className="ripple-ring absolute inset-0 border border-accent/70"
+                    style={{ animationDelay: `${i * 1.5}s` }}
                   />
                 ))}
                 <svg viewBox="0 0 24 24" className="h-6 w-6">

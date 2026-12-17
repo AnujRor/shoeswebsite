@@ -354,8 +354,22 @@ export function ChatBot() {
       }
       pupils.setAttribute("transform", `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
     };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    // One update per animation frame instead of on every mousemove event
+    let frame = 0;
+    let last: MouseEvent | null = null;
+    const onMoveThrottled = (e: MouseEvent) => {
+      last = e;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (last) onMove(last);
+      });
+    };
+    window.addEventListener("mousemove", onMoveThrottled, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMoveThrottled);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

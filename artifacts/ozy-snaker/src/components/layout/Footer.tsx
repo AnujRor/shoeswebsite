@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import heroBg from "@assets/file_000000003a8481faa411ec2156d92906_1784783072991.webp";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -26,13 +25,13 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-primary text-primary-foreground pt-14 md:pt-24 pb-10 md:pb-12">
       {/* Background image with dark overlay */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
+      <img
+        src="/hero-desktop.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
       <div
         className="pointer-events-none absolute inset-0"

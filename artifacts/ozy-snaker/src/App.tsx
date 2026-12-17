@@ -16,7 +16,8 @@ function ScrollToTop() {
 }
 
 // Pages — lazy loaded for code splitting
-const Home = lazy(() => import('./pages/Home'));
+// Home eager: landing page hai, alag chunk ka extra network round-trip LCP slow karta tha
+import Home from './pages/Home';
 const Products = lazy(() => import('./pages/Products'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const Cart = lazy(() => import('./pages/Cart'));
@@ -30,7 +31,7 @@ const queryClient = new QueryClient();
 
 function PageLoader() {
   return (
-    <div className="flex items-center justify-center min-h-[60vh]">
+    <div className="flex items-center justify-center min-h-screen">
       <div className="w-12 h-12 border-4 border-primary border-t-accent rounded-full animate-spin" />
     </div>
   );

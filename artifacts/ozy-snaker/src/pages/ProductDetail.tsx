@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { useGetProduct, useAddToCart, getGetCartQueryKey } from "@workspace/api-client-react";
+import { useGetProduct, useAddToCart, getGetCartQueryKey, getGetProductQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Check, ChevronRight, Star } from "lucide-react";
@@ -15,7 +15,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const productId = Number(id);
   const invalidProductId = !Number.isInteger(productId) || productId <= 0;
   const { data: product, isLoading, error, refetch } = useGetProduct(productId, {
-    query: { enabled: !invalidProductId },
+    query: { queryKey: getGetProductQueryKey(productId), enabled: !invalidProductId },
   });
   const addToCart = useAddToCart();
   const queryClient = useQueryClient();
@@ -39,7 +39,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
     );
   }
 
-  if (invalidProductId || (!isLoading && (error || !product))) {
+  if (invalidProductId || error || !product) {
     return (
       <>
         {productMissing && (

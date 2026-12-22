@@ -1,6 +1,18 @@
 {
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist/public",
+  "redirects": [
+    {
+      "source": "/products",
+      "destination": "/shoes",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "/shoes",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
@@ -19,10 +31,6 @@
       "destination": "/gallery.html"
     },
     {
-      "source": "/products",
-      "destination": "/products.html"
-    },
-    {
       "source": "/products/1",
       "destination": "/products/1.html"
     },
@@ -35,6 +43,158 @@
       "destination": "/products/3.html"
     },
     {
+      "source": "/products/4",
+      "destination": "/products/4.html"
+    },
+    {
+      "source": "/products/jordan-1-high-purple-black",
+      "destination": "/products/jordan-1-high-purple-black.html"
+    },
+    {
+      "source": "/products/new-balance-9060-blue-grey",
+      "destination": "/products/new-balance-9060-blue-grey.html"
+    },
+    {
+      "source": "/products/nike-shox-white-red",
+      "destination": "/products/nike-shox-white-red.html"
+    },
+    {
+      "source": "/products/jordan-1-mid-white",
+      "destination": "/products/jordan-1-mid-white.html"
+    },
+    {
+      "source": "/products/adidas-slides-teal-white",
+      "destination": "/products/adidas-slides-teal-white.html"
+    },
+    {
+      "source": "/products/jordan-13-multicolor",
+      "destination": "/products/jordan-13-multicolor.html"
+    },
+    {
+      "source": "/products/asics-gel-nyc-black-green",
+      "destination": "/products/asics-gel-nyc-black-green.html"
+    },
+    {
+      "source": "/products/onitsuka-mexico-66-white-blue",
+      "destination": "/products/onitsuka-mexico-66-white-blue.html"
+    },
+    {
+      "source": "/products/nike-running-white-navy",
+      "destination": "/products/nike-running-white-navy.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-monogram-black",
+      "destination": "/products/louis-vuitton-trainer-monogram-black.html"
+    },
+    {
+      "source": "/products/jordan-basketball-white-black",
+      "destination": "/products/jordan-basketball-white-black.html"
+    },
+    {
+      "source": "/products/nike-running-red-black",
+      "destination": "/products/nike-running-red-black.html"
+    },
+    {
+      "source": "/products/adidas-forum-red",
+      "destination": "/products/adidas-forum-red.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-red-white",
+      "destination": "/products/louis-vuitton-trainer-red-white.html"
+    },
+    {
+      "source": "/products/nike-running-black-white",
+      "destination": "/products/nike-running-black-white.html"
+    },
+    {
+      "source": "/products/onitsuka-mexico-66-white-black",
+      "destination": "/products/onitsuka-mexico-66-white-black.html"
+    },
+    {
+      "source": "/products/jordan-1-low-multicolor",
+      "destination": "/products/jordan-1-low-multicolor.html"
+    },
+    {
+      "source": "/products/jordan-4-white-green",
+      "destination": "/products/jordan-4-white-green.html"
+    },
+    {
+      "source": "/products/jordan-13-white-red",
+      "destination": "/products/jordan-13-white-red.html"
+    },
+    {
+      "source": "/products/jordan-4-infrared",
+      "destination": "/products/jordan-4-infrared.html"
+    },
+    {
+      "source": "/products/jordan-6-white-navy",
+      "destination": "/products/jordan-6-white-navy.html"
+    },
+    {
+      "source": "/products/jordan-delta-teal",
+      "destination": "/products/jordan-delta-teal.html"
+    },
+    {
+      "source": "/products/jordan-1-high-green-gold",
+      "destination": "/products/jordan-1-high-green-gold.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-black",
+      "destination": "/products/louis-vuitton-trainer-black.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-red",
+      "destination": "/products/louis-vuitton-trainer-red.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-green",
+      "destination": "/products/louis-vuitton-trainer-green.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-blue",
+      "destination": "/products/louis-vuitton-trainer-blue.html"
+    },
+    {
+      "source": "/products/louis-vuitton-trainer-monogram-navy",
+      "destination": "/products/louis-vuitton-trainer-monogram-navy.html"
+    },
+    {
+      "source": "/products/nike-air-max-cream-orange",
+      "destination": "/products/nike-air-max-cream-orange.html"
+    },
+    {
+      "source": "/products/nike-air-force-1-red",
+      "destination": "/products/nike-air-force-1-red.html"
+    },
+    {
+      "source": "/products/nike-air-zoom-orange",
+      "destination": "/products/nike-air-zoom-orange.html"
+    },
+    {
+      "source": "/products/nike-lebron-grey-blue",
+      "destination": "/products/nike-lebron-grey-blue.html"
+    },
+    {
+      "source": "/products/adidas-running-red-white",
+      "destination": "/products/adidas-running-red-white.html"
+    },
+    {
+      "source": "/products/new-balance-327-maroon",
+      "destination": "/products/new-balance-327-maroon.html"
+    },
+    {
+      "source": "/products/new-balance-9060-black",
+      "destination": "/products/new-balance-9060-black.html"
+    },
+    {
+      "source": "/products/onitsuka-mexico-66-all-black",
+      "destination": "/products/onitsuka-mexico-66-all-black.html"
+    },
+    {
+      "source": "/products/onitsuka-mexico-66-yellow",
+      "destination": "/products/onitsuka-mexico-66-yellow.html"
+    },
+    {
       "source": "/shoes",
       "destination": "/shoes.html"
     },
@@ -45,6 +205,26 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/catalog/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(hero-.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

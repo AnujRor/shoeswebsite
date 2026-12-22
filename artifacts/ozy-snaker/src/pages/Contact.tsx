@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { Toaster } from "@/components/ui/toaster";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -11,10 +12,10 @@ import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
 
 import slide1 from "@assets/1000057729_1784960566860.webp";
-import slide2 from "@assets/1000057600_1784960566862.webp";
+import slide2 from "@assets/optimized/1000057600_1784960566862.webp";
 import slide3 from "@assets/1000058262_1784960566864.webp";
 import slide4 from "@assets/1000058274_1784960566866.webp";
-import slide5 from "@assets/1000058260_1784960566867.webp";
+import slide5 from "@assets/optimized/1000058260_1784960566867.webp";
 import slide6 from "@assets/1000058282_1784960566869.webp";
 
 const heroSlides = [slide1, slide2, slide3, slide4, slide5, slide6];
@@ -150,7 +151,7 @@ export default function Contact() {
         >
           <div className="bg-primary text-primary-foreground p-6 sm:p-10 md:p-12 h-full flex flex-col justify-between">
             <div>
-              <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight mb-8 md:mb-12 italic">Headquarters</h2>
+              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight mb-8 md:mb-12 italic break-words">Hamari Dukaan</h2>
               
               <div className="space-y-8 md:space-y-10">
                 <div className="flex gap-6">
@@ -344,6 +345,7 @@ export default function Contact() {
         </a>
       </motion.div>
       </div>
+      <Toaster />
     </div>
   );
 }

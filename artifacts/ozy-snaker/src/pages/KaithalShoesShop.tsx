@@ -11,7 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import shopImg from "@assets/best-shoes-shop.webp";
+import shopImg from "@assets/optimized/best-shoes-shop.webp";
 
 const page = seoPages.pages.kaithal;
 const MAPS_URL = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";

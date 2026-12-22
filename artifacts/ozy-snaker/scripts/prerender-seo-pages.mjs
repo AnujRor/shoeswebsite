@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,10 +8,38 @@ const template = await readFile(path.join(publicDir, "index.html"), "utf8");
 const seoPages = JSON.parse(
   await readFile(path.join(packageRoot, "src", "data", "seoPages.json"), "utf8"),
 );
+const catalog = JSON.parse(
+  await readFile(path.join(packageRoot, "src", "data", "catalog.json"), "utf8"),
+);
 const pages = [
   ...Object.values(seoPages.pages),
-  ...Object.values(seoPages.products),
+  ...catalog.map((item) => ({
+    path: `/products/${item.id}`,
+    title: `${item.name} | Ozy Sneakers Pundri Kaithal`,
+    description: `${item.name} – Ozy Sneakers, Pundri (Kaithal). Price aur size WhatsApp par poochein ya dukaan par aakar try karein.`,
+    heading: item.name,
+    intro: `${item.name} Ozy Sneakers, Pundri (Kaithal) par dekhein. Price aur size ke liye WhatsApp karein: +91 79000-51580.`,
+    image: `${seoPages.siteUrl}${item.image}`,
+    links: [
+      { href: "/shoes", label: "Poora collection dekhein" },
+      { href: "/contact", label: "Dukaan ka address aur number" },
+    ],
+  })),
 ];
+
+const assetFiles = await readdir(path.join(publicDir, "assets"));
+const pageChunks = {
+  "/shoes": "ShoesCategory",
+  "/gallery": "Gallery",
+  "/about": "About",
+  "/contact": "Contact",
+  "/shoes-shop-kaithal": "KaithalShoesShop",
+};
+
+function chunkFor(pagePath) {
+  const name = pagePath.startsWith("/products/") ? "ProductDetail" : pageChunks[pagePath];
+  return name && assetFiles.find((file) => file.startsWith(`${name}-`) && file.endsWith(".js"));
+}
 
 function escapeHtml(value) {
   return value
@@ -60,6 +88,27 @@ function renderPage(templateHtml, page) {
   html = upsertMeta(html, "property", "og:url", canonical);
   html = upsertMeta(html, "name", "twitter:title", page.title);
   html = upsertMeta(html, "name", "twitter:description", page.description);
+
+  if (page.image) {
+    html = upsertMeta(html, "property", "og:image", page.image);
+    html = upsertMeta(html, "name", "twitter:image", page.image);
+  }
+
+  // Home ki hero photo baaki pages par download na ho; har page apna code/photo pehle maange.
+  if (page.path !== "/") {
+    html = html.replace(/\s*<link rel="preload" as="image" href="\/hero-[^>]*>/g, "");
+    const chunk = chunkFor(page.path);
+    const preloads = [
+      ...(chunk ? [`<link rel="modulepreload" crossorigin href="/assets/${chunk}" />`] : []),
+      ...(page.path === "/shoes"
+        ? [
+            '<link rel="preload" as="image" href="/hero-collection-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />',
+            '<link rel="preload" as="image" href="/hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />',
+          ]
+        : []),
+    ];
+    html = html.replace("</head>", `${preloads.map((tag) => `  ${tag}\n  `).join("")}</head>`);
+  }
 
   const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical)}" />`;
   const canonicalPattern = /<link\s+rel=["']canonical["'][^>]*>/i;

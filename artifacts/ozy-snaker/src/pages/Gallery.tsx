@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
+import { catalogSnapshot, catalogSrcSet } from "@/data/catalog";
 
 // ─── ADD YOUR IMAGES HERE ───────────────────────────────────────────────────
 // Sirf image ka path likho. New image add karni ho to:
@@ -12,28 +13,28 @@ import seoPages from "@/data/seoPages.json";
 
 // Images
 import img11 from "@assets/1000058282_1784972900632.webp";
-import img12 from "@assets/1000058284_1784972900635.webp";
+import img12 from "@assets/optimized/1000058284_1784972900635.webp";
 import img13 from "@assets/1000058290_1784972900636.webp";
-import img14 from "@assets/1000057604_1784972900638.webp";
+import img14 from "@assets/optimized/1000057604_1784972900638.webp";
 import img15 from "@assets/1000057602_1784972900639.webp";
-import img16 from "@assets/1000057606_1784972900640.webp";
-import img17 from "@assets/1000058286_1784972900643.webp";
+import img16 from "@assets/optimized/1000057606_1784972900640.webp";
+import img17 from "@assets/gallery/1000058286_1784972900643.webp";
 import img18 from "@assets/1000058280_1784972900645.webp";
-import img19 from "@assets/1000058272_1784972900647.webp";
-import img20 from "@assets/1000058274_1784972900649.webp";
-import img21 from "@assets/1000058270_1784972900651.webp";
-import img22 from "@assets/1000058262_1784972900652.webp";
-import img23 from "@assets/1000058268_1784972900653.webp";
-import img24 from "@assets/1000058264_1784972900655.webp";
-import img25 from "@assets/1000058276_1784972900656.webp";
-import img26 from "@assets/1000058260_1784972900658.webp";
-import img27 from "@assets/1000058288_1784973470349.webp";
+import img19 from "@assets/gallery/1000058272_1784972900647.webp";
+import img20 from "@assets/gallery/1000058274_1784972900649.webp";
+import img21 from "@assets/gallery/1000058270_1784972900651.webp";
+import img22 from "@assets/gallery/1000058262_1784972900652.webp";
+import img23 from "@assets/gallery/1000058268_1784972900653.webp";
+import img24 from "@assets/optimized/1000058264_1784972900655.webp";
+import img25 from "@assets/gallery/1000058276_1784972900656.webp";
+import img26 from "@assets/gallery/1000058260_1784972900658.webp";
+import img27 from "@assets/optimized/1000058288_1784973470349.webp";
 import img28 from "@assets/1000058302_1784973470350.webp";
-import img29 from "@assets/1000058294_1784973470352.webp";
+import img29 from "@assets/optimized/1000058294_1784973470352.webp";
 import img30 from "@assets/1000058296_1784973470353.webp";
 import img31 from "@assets/1000058300_1784973470355.webp";
-import img32 from "@assets/1000058292_1784973470356.webp";
-import img33 from "@assets/1000058306_1784973470358.webp";
+import img32 from "@assets/optimized/1000058292_1784973470356.webp";
+import img33 from "@assets/optimized/1000058306_1784973470358.webp";
 import img34 from "@assets/1000058298_1784973470359.webp";
 import img35 from "@assets/1000058304_1784973470361.webp";
 
@@ -43,32 +44,35 @@ import img35 from "@assets/1000058304_1784973470361.webp";
 //  2. Neeche import karo
 //  3. galleryItems array mein { type: "video", src: variable } add karo
 
-const galleryItems: { type: "image" | "video"; src: string }[] = [
-  { type: "image", src: img11 },
-  { type: "image", src: img12 },
-  { type: "image", src: img13 },
-  { type: "image", src: img14 },
-  { type: "image", src: img15 },
-  { type: "image", src: img16 },
-  { type: "image", src: img17 },
-  { type: "image", src: img18 },
-  { type: "image", src: img19 },
-  { type: "image", src: img20 },
-  { type: "image", src: img21 },
-  { type: "image", src: img22 },
-  { type: "image", src: img23 },
-  { type: "image", src: img24 },
-  { type: "image", src: img25 },
-  { type: "image", src: img26 },
-  { type: "image", src: img27 },
-  { type: "image", src: img28 },
-  { type: "image", src: img29 },
-  { type: "image", src: img30 },
-  { type: "image", src: img31 },
-  { type: "image", src: img32 },
-  { type: "image", src: img33 },
-  { type: "image", src: img34 },
-  { type: "image", src: img35 },
+const galleryItems: { type: "image" | "video"; src: string; width?: number; height?: number }[] = [
+  // Client ke Instagram (@ozy_sneakers1223) se — public/catalog/
+  { type: "image", src: "/catalog/shop-display.webp", width: 800, height: 986 },
+  ...catalogSnapshot.filter((item) => item.isNew).map((item) => ({ type: "image" as const, src: item.image, width: 900, height: 900 })),
+  { type: "image", src: img11, width: 500, height: 459 },
+  { type: "image", src: img12, width: 720, height: 899 },
+  { type: "image", src: img13, width: 1206, height: 1166 },
+  { type: "image", src: img14, width: 900, height: 730 },
+  { type: "image", src: img15, width: 837, height: 819 },
+  { type: "image", src: img16, width: 900, height: 675 },
+  { type: "image", src: img17, width: 712, height: 472 },
+  { type: "image", src: img18, width: 1080, height: 720 },
+  { type: "image", src: img19, width: 706, height: 625 },
+  { type: "image", src: img20, width: 706, height: 707 },
+  { type: "image", src: img21, width: 706, height: 683 },
+  { type: "image", src: img22, width: 706, height: 484 },
+  { type: "image", src: img23, width: 706, height: 698 },
+  { type: "image", src: img24, width: 706, height: 1201 },
+  { type: "image", src: img25, width: 706, height: 707 },
+  { type: "image", src: img26, width: 706, height: 697 },
+  { type: "image", src: img27, width: 780, height: 780 },
+  { type: "image", src: img28, width: 1024, height: 576 },
+  { type: "image", src: img29, width: 900, height: 1199 },
+  { type: "image", src: img30, width: 1024, height: 683 },
+  { type: "image", src: img31, width: 500, height: 474 },
+  { type: "image", src: img32, width: 900, height: 1200 },
+  { type: "image", src: img33, width: 900, height: 1200 },
+  { type: "image", src: img34, width: 750, height: 500 },
+  { type: "image", src: img35, width: 500, height: 495 },
   // { type: "video", src: myVideo },   ← Video example
 ];
 // ─────────────────────────────────────────────────────────────────────────────
@@ -107,10 +111,10 @@ export default function Gallery() {
             "url": canonicalUrl("/gallery"),
             "publisher": { "@type": "Organization", "name": "Ozy Sneakers" },
             "inLanguage": "en-IN",
-            "hasPart": galleryItems.filter(i => i.type === "image").slice(0, 25).map((_item, i) => ({
+            "hasPart": galleryItems.filter(i => i.type === "image").slice(0, 25).map((item, i) => ({
               "@type": "ImageObject",
               "name": `Shoe design ${i + 1} – Ozy Sneakers Pundri Kaithal`,
-              "contentUrl": `https://ozy-sneakers-frontend.vercel.app/og-image.webp`
+              "contentUrl": `${SITE_URL}${item.src}`
             }))
           })}
         </script>
@@ -191,7 +195,7 @@ export default function Gallery() {
             <motion.div
               key={i}
               custom={i}
-              initial="hidden"
+              initial={i === 0 ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
@@ -199,10 +203,16 @@ export default function Gallery() {
             >
               {item.type === "image" ? (
                 <img
+                  srcSet={catalogSrcSet(item.src)}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   src={item.src}
                   alt={`Shoe design ${i + 1} - Ozy Sneakers Pundri Kaithal`}
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy" decoding="async"
+                  width={item.width}
+                  height={item.height}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
                 />
               ) : (
                 <video

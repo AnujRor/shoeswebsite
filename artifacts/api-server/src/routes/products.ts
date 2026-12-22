@@ -13,6 +13,14 @@ import { requireAdmin } from "../middlewares/security";
 
 const router: IRouter = Router();
 
+const SLUG_PATTERN = /^[a-z][a-z0-9-]{1,80}$/;
+
+/** Request body se website slug (optional). Galat ho to undefined. */
+function readSlug(body: unknown): string | undefined {
+  const slug = (body as { slug?: unknown } | null | undefined)?.slug;
+  return typeof slug === "string" && SLUG_PATTERN.test(slug) ? slug : undefined;
+}
+
 router.get("/products", async (req, res): Promise<void> => {
   const query = ListProductsQueryParams.safeParse(req.query);
   if (!query.success) {
@@ -50,9 +58,14 @@ router.post("/products", requireAdmin, async (req, res): Promise<void> => {
   }
   const [product] = await db.insert(productsTable).values({
     ...parsed.data,
+    slug: readSlug(req.body),
     price: String(parsed.data.price),
     originalPrice: parsed.data.originalPrice != null ? String(parsed.data.originalPrice) : null,
-  }).returning();
+  }).onConflictDoNothing({ target: productsTable.slug }).returning();
+  if (!product) {
+    res.status(409).json({ error: "Ye joota pehle se hai" });
+    return;
+  }
   res.status(201).json(formatProduct(product));
 });
 
@@ -140,9 +153,11 @@ router.delete("/products/:id", requireAdmin, async (req, res): Promise<void> => 
 function formatProduct(p: typeof productsTable.$inferSelect) {
   return {
     ...p,
-    price: parseFloat(p.price),
-    originalPrice: p.originalPrice != null ? parseFloat(p.originalPrice) : null,
-    rating: p.rating != null ? parseFloat(p.rating) : null,
+    // Client ka rule: price kabhi public nahi hota, sirf WhatsApp par.
+    price: 0,
+    originalPrice: null,
+    rating: null,
+    reviewCount: 0,
     createdAt: p.createdAt.toISOString(),
   };
 }

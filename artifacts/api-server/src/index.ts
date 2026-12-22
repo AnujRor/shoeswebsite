@@ -34,6 +34,23 @@ try {
   logger.error({ err }, "Cart session column migration failed");
 }
 
+// Idempotent schema upgrade: admin catalog (task #68) — website slug + uploaded photos.
+// Database start mein thoda der kare to retry: bina slug column ke /api/products 500 deta hai.
+const MIGRATION_ATTEMPTS = 6;
+for (let attempt = 1; attempt <= MIGRATION_ATTEMPTS; attempt++) {
+  try {
+    await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS slug text");
+    await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS products_slug_unique ON products (slug)");
+    await pool.query(
+      "CREATE TABLE IF NOT EXISTS product_images (id text PRIMARY KEY, mime text NOT NULL, data bytea NOT NULL, created_at timestamptz NOT NULL DEFAULT now())",
+    );
+    break;
+  } catch (err) {
+    logger.error({ err, attempt }, "Admin catalog migration failed");
+    if (attempt < MIGRATION_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, 3000));
+  }
+}
+
 // On Replit PORT is injected automatically.
 // Locally it falls back to 3000.
 const port = Number(process.env["PORT"] ?? "3000");

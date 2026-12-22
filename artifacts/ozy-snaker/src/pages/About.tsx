@@ -6,11 +6,11 @@ import { Helmet } from "react-helmet-async";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
 
-import heroBg from "@assets/generated_images/hero-bg.webp";
-import catRunning from "@assets/generated_images/cat-running.webp";
-import catBasketball from "@assets/generated_images/cat-basketball.webp";
-import catLifestyle from "@assets/generated_images/cat-lifestyle.webp";
-import catTraining from "@assets/generated_images/cat-training.webp";
+import heroBg from "@assets/optimized/hero-bg.webp";
+import catRunning from "@assets/optimized/cat-running.webp";
+import catBasketball from "@assets/optimized/cat-basketball.webp";
+import catLifestyle from "@assets/optimized/cat-lifestyle.webp";
+import catTraining from "@assets/optimized/cat-training.webp";
 
 export default function About() {
   const { data: categories } = useListCategories();
@@ -77,8 +77,8 @@ export default function About() {
             className="max-w-5xl mx-auto text-center"
           >
               <p className="text-lg sm:text-xl md:text-3xl lg:text-5xl xl:text-6xl font-display font-bold leading-tight md:leading-[1.1] text-primary">
-              Ozy Snaker was founded with a singular obsession — to bring the world's most sought-after sports sneakers to athletes and enthusiasts who refuse to compromise. 
-              <span className="text-muted-foreground italic"> Every pair in our collection is handpicked for performance, authenticity, and style.</span>
+              Ozy Sneakers was founded with a singular obsession — to bring the world's most sought-after sports sneakers to athletes and enthusiasts who refuse to compromise. 
+              <span className="text-muted-foreground italic"> Every pair in our collection is handpicked for performance, comfort, and style.</span>
             </p>
           </motion.div>
         </div>
@@ -93,9 +93,9 @@ export default function About() {
               className="flex flex-col items-center text-center space-y-6"
             >
               <div className="w-16 h-16 bg-primary text-primary-foreground flex items-center justify-center font-display font-black text-2xl italic">01</div>
-              <h3 className="text-3xl font-display font-black uppercase tracking-tight">Authenticity</h3>
+              <h3 className="text-3xl font-display font-black uppercase tracking-tight">Try First</h3>
               <p className="text-lg text-muted-foreground font-medium leading-relaxed max-w-sm">
-                Every sneaker in our collection is 100% genuine. We rigorously verify every detail so you can step with confidence.
+                Come to our Pundri shop, try the pair on, check the fit and the finish, and buy only when you are happy with it.
               </p>
             </motion.div>
 

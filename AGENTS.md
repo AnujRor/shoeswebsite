@@ -748,3 +748,31 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 - Pehle se chala aa raha ProductDetail type error (queryKey missing + narrowing) bhi fix — ab `pnpm run typecheck` poora green
 - Local same-condition Lighthouse (old → new): mobile 21 → 35–69 (is machine ka software GPU score ko upar-neeche karta hai), bytes 3.4 MB → 677 KB, CLS 0.30 → 0; desktop 41 → 71–84, TBT 2.2s → 0.26–0.44s, bytes 2.6 MB → 770 KB
 - Local Windows par `npx pnpm@10 install` se dependencies install ho gayi — ab typecheck/build yahin chal sakta hai
+
+### 68. Client handover version — bina price catalogue, WhatsApp enquiry, admin panel
+**Date:** 2026-12-22 (branch `feature/whatsapp-catalog`)
+- User rule: **website par kisi bhi joote ka price kahin nahi** (UI, meta, JSON-LD, public API sab se hataya). Size/stock dikhana bhi user ne mana kiya
+- Cart, checkout, orders hataye (`Cart.tsx`, `Products.tsx`, `productNames.ts` delete; API ke cart/orders routes unmounted, files/tables rakhi hain). `/products` aur `/cart` → `/shoes` redirect
+- Saare 36 joote ek jagah `/shoes` par (search + brand filter). List `src/data/catalog.json` mein hai to Render server soya ho tab bhi turant dikhti hai; `useCatalog` API data merge karta hai. Har joote ka apna page `/products/<slug>` + prerender + sitemap
+- Har joote par "Price WhatsApp par poochein" button (naam + link pehle se likha)
+- Client ke Instagram (`ozy_sneakers1223`) se 11 naye joote + 1 dukaan photo (`public/catalog/`); Home par New Arrivals. Naye jooton ke naam photo dekh kar rakhe hain, client se confirm karne hain
+- AI-written 12 reviews, "4.9 rating / 500+ customers", "500+ kicks", "10 years", "100% authentic/genuine" claims hataye; Google review card rakha
+- Instagram link sahi kiya, "Ozy Snaker" → "Ozy Sneakers", Contact heading overflow, gallery ki 9 letterbox/screenshot photos crop (`attached_assets/gallery/`), floating icons chhoti screen par sirf WhatsApp
+- **Admin `/admin`** (noindex): password = Render env `ADMIN_API_KEY`; joota add/edit/delete, photo upload (browser mein 1000px JPG, DB table `product_images`), ek baar "Website ke joote import karein". Naye API: `GET /api/admin/check`, `POST /api/images` (admin, 2 MB, sirf JPG/WebP), `GET /api/images/:id`; `products.slug` column — migration server start par khud
+- Verify: typecheck + build pass; asli backend temporary local Postgres (PGlite) par test: login, galat password 401, nakli photo 400, import, add, edit, delete, restore. Live DB par test nahi hua
+
+### 69. Instagram se 5 aur joote
+**Date:** 2026-12-22
+- Client ke Instagram ki dukaan wali rack photos (post DhMkDaXk9je) se 5 naye joote crop karke `catalog.json` mein: Jordan 1 High Purple Black, New Balance 9060 Blue Grey, Nike Shox White Red, Jordan 1 Mid White, Adidas Slides Teal White. Total 41, New Arrivals 16; sitemap + dono vercel.json update
+- Instagram bina login sirf 12 latest posts dikhata hai; baaki posts ki photos client se leni hain ya admin se add karni hain
+- API start par `slug`/`product_images` migration ab 6 baar retry karti hai (DB der se ready ho to /api/products 500 deta tha)
+
+### 70. Speed optimization round 2 (mobile + desktop)
+**Date:** 2026-12-22
+- Local Lighthouse (production build + brotli, purana aur naya baari-baari, 2 run; laptop ka load score hilata hai): mobile Home 57–60 → 81–90, mobile Collection 46–47 → 71–92, mobile Gallery 42 → 74 (1 run); desktop (1-1 run) Home 77 → 98, Collection 78 → 91–98. Data: Collection 2.0 MB → 0.6 MB, Gallery 3.9 MB → 0.8 MB. Live site par abhi nahi napa
+- Joote ke cards ke liye 450px photo (`public/catalog/<id>-450.webp`, `catalogSrcSet()`); **catalog.json mein naya joota jodo to `-450.webp` bhi banana zaroori hai**. Admin se add photo par iski zaroorat nahi
+- Hero, About, Gallery, Kaithal page ki photos chhoti (`attached_assets/optimized/`); Collection hero ab `<picture>`, phone ke liye `hero-collection-mobile.webp`
+- ChatBot page load ke 1.5s baad; Toaster sirf Contact page par; unused TooltipProvider hataya; Google Fonts ab render nahi rokte, unused Inter hataya
+- Prerender: har page apna JS chunk/hero preload karta hai, Home ki hero baaki pages par download nahi hoti; vercel.json mein `/catalog` aur hero photos ka cache header
+- Gallery photos par width/height (pehle phone par saari photos ek saath load hoti thi)
+- User request: price button English mein — "Ask Price on WhatsApp"; WhatsApp message, Home New Arrivals line aur product page ki price line bhi English

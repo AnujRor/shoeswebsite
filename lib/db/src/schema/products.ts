@@ -4,6 +4,8 @@ import { z } from "zod/v4";
 
 export const productsTable = pgTable("products", {
   id: serial("id").primaryKey(),
+  /** Website URL id (jaise "jordan-4-infrared"). Admin se naye joote mein null. */
+  slug: text("slug").unique("products_slug_unique"),
   name: text("name").notNull(),
   description: text("description"),
   price: numeric("price", { precision: 10, scale: 2 }).notNull(),

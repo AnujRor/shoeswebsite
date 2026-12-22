@@ -1,14 +1,34 @@
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { ChatBot } from "../ChatBot";
-import { ReactNode } from "react";
+import { lazy, ReactNode, Suspense, useEffect, useState } from "react";
+import { useLocation } from "wouter";
+import { INSTAGRAM_URL, MAPS_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/data/siteConfig";
 
-const WHATSAPP_NUMBER = "917900051580"; // +91 79000-51580
-const INSTAGRAM_USER = "ozy_sneakers";
-const YOUTUBE_URL = "https://www.youtube.com/@OzySneakers1223";
-const MAPS_URL = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";
+// Chatbot page dikhne ke baad load hota hai, taaki pehli screen jaldi khule.
+const ChatBot = lazy(() => import("../ChatBot").then((m) => ({ default: m.ChatBot })));
+
+function useAfterPageLoad(): boolean {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => setReady(true), 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, []);
+  return ready;
+}
 
 export function Shell({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
+  const chatReady = useAfterPageLoad();
+  const isAdmin = location === "/admin";
+
   return (
     <div className="flex flex-col min-h-[100dvh] overflow-x-hidden">
       <Navbar />
@@ -17,15 +37,16 @@ export function Shell({ children }: { children: ReactNode }) {
       </main>
       <Footer />
 
-      {/* Floating Side Icons — positioned above ChatBot to avoid overlap */}
-      <div className="fixed right-0 z-50 flex flex-col gap-[3px] bottom-28 sm:bottom-32">
+      {/* Floating Side Icons — positioned above ChatBot to avoid overlap.
+          Chhoti screen par sirf WhatsApp (baaki links footer mein hain), taaki joote na dhakein. */}
+      <div className={`fixed right-0 z-50 flex-col gap-[3px] bottom-28 sm:bottom-32 ${isAdmin ? "hidden" : "flex"}`}>
         {/* YouTube */}
         <a
           href={YOUTUBE_URL}
           target="_blank"
           rel="noopener noreferrer"
           title="Visit our YouTube Channel"
-          className="flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] bg-[#FF0000] hover:brightness-110 transition-all duration-200"
+          className="hidden min-[1400px]:flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] bg-[#FF0000] hover:brightness-110 transition-all duration-200"
           style={{ borderRadius: "8px 0 0 8px" }}
         >
           <svg className="flex-shrink-0 w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -50,11 +71,11 @@ export function Shell({ children }: { children: ReactNode }) {
 
         {/* Instagram */}
         <a
-          href={`https://www.instagram.com/${INSTAGRAM_USER}`}
+          href={INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
           title="Follow on Instagram"
-          className="flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] hover:brightness-110 transition-all duration-200"
+          className="hidden min-[1400px]:flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] hover:brightness-110 transition-all duration-200"
           style={{
             background: "linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
             borderRadius: "8px 0 0 8px",
@@ -71,7 +92,7 @@ export function Shell({ children }: { children: ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           title="Find us on Google Maps"
-          className="flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] bg-[#EA4335] hover:brightness-110 transition-all duration-200"
+          className="hidden min-[1400px]:flex items-center gap-3 px-2 sm:px-3 h-10 sm:h-12 min-h-[44px] bg-[#EA4335] hover:brightness-110 transition-all duration-200"
           style={{ borderRadius: "8px 0 0 8px" }}
         >
           <svg className="flex-shrink-0 w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -80,7 +101,11 @@ export function Shell({ children }: { children: ReactNode }) {
         </a>
       </div>
 
-      <ChatBot />
+      {!isAdmin && chatReady && (
+        <Suspense fallback={null}>
+          <ChatBot />
+        </Suspense>
+      )}
     </div>
   );
 }

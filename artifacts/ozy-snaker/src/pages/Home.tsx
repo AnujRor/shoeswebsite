@@ -1,12 +1,12 @@
-import { useListProducts, useListFeaturedProducts, useListNewArrivals, useListBestSellers, useGetStoreStats } from "@workspace/api-client-react";
+import { useCatalog } from "@/hooks/use-catalog";
 import { Link } from "wouter";
 import { ProductCard } from "@/components/ProductCard";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { useMemo, useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Helmet } from "react-helmet-async";
-import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import { INSTAGRAM_URL, SITE_URL, canonicalUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
 import {
   Accordion,
@@ -28,9 +28,9 @@ import classics5 from "@assets/1000058856_1785229670283.webp";
 const classicsImages = [classics1, classics2, classics3, classics4, classics5];
 
 // Time-based showcase slideshow images
-import timeBg1 from "@assets/Gemini_Generated_Image_5kyzzp5kyzzp5kyz_1786044429873.webp";
+import timeBg1 from "@assets/optimized/Gemini_Generated_Image_5kyzzp5kyzzp5kyz_1786044429873.webp";
 import timeBg2 from "@assets/Gemini_Generated_Image_itzb7litzb7litzb_1786044445286.webp";
-import timeBg3 from "@assets/Gemini_Generated_Image_imaaudimaaudimaa_1786044455707.webp";
+import timeBg3 from "@assets/optimized/Gemini_Generated_Image_imaaudimaaudimaa_1786044455707.webp";
 
 const hotDropImages = [timeBg1, timeBg2, timeBg3];
 
@@ -157,103 +157,11 @@ const frequentlyAskedQuestions = [
   },
 ];
 
-type CustomerReview = {
-  name: string;
-  review: string;
-  product: string;
-  image: string;
-};
-
-const customerReviewsRow1: CustomerReview[] = [
-  {
-    name: "Amandeep Singh",
-    review: "Shop mein aake teen pairs try kiye, bhaiya ne bina jaldi sab dikhaya. AF1 final kiya — fit ekdum sahi aur original bill ke saath mila.",
-    product: "Nike Air Force 1",
-    image: product1,
-  },
-  {
-    name: "Rohit Kumar",
-    review: "Mexico 66 pehan ke ghar tak aaya, pair mein hi comfort samajh aa gaya. Itni variety Ratia mein kahin aur nahi milti.",
-    product: "Onitsuka Mexico 66",
-    image: product2,
-  },
-  {
-    name: "Neha Sharma",
-    review: "Bhai ke sneakers lene gayi thi, apne liye bhi white pair le aayi. Kitna bhi try kar lo, koi bura nahi maanta wahan.",
-    product: "Nike Air Force 1",
-    image: product1,
-  },
-  {
-    name: "Arjun Malhotra",
-    review: "Court wale grippy shoes sirf yahan mile. Pair foot mein try karke lena hi alag maza deta hai, online pe yeh kahan hota.",
-    product: "Basketball Shoes",
-    image: catBasketball,
-  },
-  {
-    name: "Priya Verma",
-    review: "Do runners compare karke liya — cushioning ka farak try karne par hi pata chalta hai. Morning runs ab maza dete hain.",
-    product: "Running Shoes",
-    image: catRunning,
-  },
-  {
-    name: "Kunal Bisht",
-    review: "Dost ne bataya tha is shop ke baare mein. Box kholte hi fresh original maal ka pata chal gaya — first copy ki tension khatam.",
-    product: "Onitsuka Mexico 66",
-    image: product3,
-  },
-];
-
-const customerReviewsRow2: CustomerReview[] = [
-  {
-    name: "Sneha Gupta",
-    review: "Har visit pe naye designs milte hain. Dost poochtin hain kahan se liya — seedha OZY ka naam bata deti hoon.",
-    product: "Lifestyle Sneakers",
-    image: catLifestyle,
-  },
-  {
-    name: "Vikram Chauhan",
-    review: "Market mein first copy bhara pada hai. Yahan teen baar liya, har baar original nikla. Ab poora bharosa hai.",
-    product: "Nike Air Force 1",
-    image: product1,
-  },
-  {
-    name: "Ishita Rana",
-    review: "Size ka doubt tha, par try karke lene se pehli baar mein perfect fit mil gaya. Online shopping mein yeh luck kabhi nahi lagta.",
-    product: "Running Shoes",
-    image: catRunning,
-  },
-  {
-    name: "Harpreet Brar",
-    review: "Gym ke liye training pair liya. Ankle support pehan ke hi farak samajh aata hai — sahi decision thi.",
-    product: "Training Shoes",
-    image: catTraining,
-  },
-  {
-    name: "Divya Nair",
-    review: "Rates decent hain aur collection badiya. Apne liye ek pair, ghar walon ke liye do jodiyan utha layi.",
-    product: "Casual Sneakers",
-    image: catLifestyle,
-  },
-  {
-    name: "Mohit Kashyap",
-    review: "Do saal se yahin se leta hoon, kabhi nirash nahi hua. Ab toh mere dost-log shop ka address pooch rahe hain.",
-    product: "Onitsuka Mexico 66",
-    image: product2,
-  },
-];
-
 // Image imports
 // Hero images public/ folder se (stable URL) — index.html inhe turant preload karta hai
 const HERO_DESKTOP = "/hero-desktop.webp";
 const HERO_MOBILE = "/hero-mobile.webp";
-import statsBg from "@assets/image_1784883327092.webp";
-import catRunning from "@assets/generated_images/cat-running.webp";
-import catBasketball from "@assets/generated_images/cat-basketball.webp";
-import catLifestyle from "@assets/generated_images/cat-lifestyle.webp";
-import catTraining from "@assets/generated_images/cat-training.webp";
-import product1 from "@assets/generated_images/product-1.webp";
-import product2 from "@assets/generated_images/product-2.webp";
-import product3 from "@assets/generated_images/product-3.webp";
+import statsBg from "@assets/optimized/image_1784883327092.webp";
 
 function AnimatedStatValue({
   value,
@@ -304,60 +212,15 @@ function AnimatedStatValue({
 }
 
 export default function Home() {
-  const { data: featuredProducts } = useListFeaturedProducts();
-  const { data: newArrivals } = useListNewArrivals();
-  const { data: bestSellers } = useListBestSellers();
-  const { data: stats } = useGetStoreStats();
+  const { items } = useCatalog();
   const isMobile = useIsMobile();
   const marqueeAnim = useAnimationsWhenVisible<HTMLDivElement>();
   const classicsAnim = useAnimationsWhenVisible();
   const reviewsAnim = useAnimationsWhenVisible();
 
-  const fallbacks = [product1, product2, product3];
-
-
-  const timeSlot = useMemo(() => {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) {
-      return { 
-        title: "Start Your Morning Right", 
-        desc: "Featured running and training gear.",
-        categories: ["running", "training"],
-        data: featuredProducts,
-      };
-    }
-    if (hour >= 12 && hour < 17) {
-      return { 
-        title: "Afternoon Energy", 
-        desc: "Basketball and lifestyle essentials.",
-        categories: ["basketball", "lifestyle"],
-        data: bestSellers,
-      };
-    }
-    if (hour >= 17 && hour < 22) {
-      return { 
-        title: "Evening Style", 
-        desc: "Premium lifestyle curations.",
-        categories: ["lifestyle"],
-        data: featuredProducts,
-      };
-    }
-    return { 
-      title: "Hot Drop", 
-      desc: "New arrivals and limited editions.",
-      categories: ["all"],
-      data: newArrivals,
-    };
-  }, [featuredProducts, newArrivals, bestSellers]);
-
-  const timeBasedProducts = useMemo(() => {
-    if (!timeSlot.data) return [];
-    if (timeSlot.categories.includes("all")) return timeSlot.data.slice(0, 4);
-    
-    return timeSlot.data
-      .filter(p => timeSlot.categories.includes(p.category.toLowerCase()))
-      .slice(0, 4);
-  }, [timeSlot]);
+  const marked = items.filter((item) => item.isNew);
+  const newArrivals = (marked.length > 0 ? marked : items).slice(0, 8);
+  const brandCount = new Set(items.map((item) => item.brand)).size;
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
@@ -413,7 +276,7 @@ export default function Home() {
               { "@type": "AdministrativeArea", "name": "Kaithal district, Haryana" }
             ],
             "sameAs": [
-              "https://www.instagram.com/ozy_sneakers",
+              INSTAGRAM_URL,
               "https://www.youtube.com/@OzySneakers1223"
             ],
             "description": "Ozy Sneakers is a men's shoes shop in Pundri, Kaithal district, Haryana, serving customers from Kaithal city and nearby towns, offering sports shoes, running shoes, casual sneakers, sandals and branded sneaker styles.",
@@ -428,7 +291,7 @@ export default function Home() {
             "url": "https://ozy-sneakers-frontend.vercel.app",
             "logo": "https://ozy-sneakers-frontend.vercel.app/og-image.webp",
             "sameAs": [
-              "https://www.instagram.com/ozy_sneakers",
+              INSTAGRAM_URL,
               "https://www.youtube.com/@OzySneakers1223"
             ]
           })}
@@ -443,7 +306,7 @@ export default function Home() {
               "@type": "SearchAction",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://ozy-sneakers-frontend.vercel.app/products?search={search_term_string}"
+                "urlTemplate": "https://ozy-sneakers-frontend.vercel.app/shoes?search={search_term_string}"
               },
               "query-input": "required name=search_term_string"
             }
@@ -503,7 +366,7 @@ export default function Home() {
       <div className="bg-white text-black py-6 border-y-8 border-black overflow-hidden relative z-30">
         <div ref={marqueeAnim.ref} className={`marquee-container${marqueeAnim.pausedClass}`}>
           <div className="marquee-content font-display font-black text-xl md:text-3xl uppercase tracking-widest italic flex gap-8 md:gap-12">
-            <span>Ozy Snaker</span>
+            <span>Ozy Sneakers</span>
             <span>//</span>
             <span>Unmatched Speed</span>
             <span>//</span>
@@ -511,7 +374,7 @@ export default function Home() {
             <span>//</span>
             <span>Electric Energy</span>
             <span>//</span>
-            <span>Ozy Snaker</span>
+            <span>Ozy Sneakers</span>
             <span>//</span>
             <span>Unmatched Speed</span>
             <span>//</span>
@@ -522,7 +385,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Time-Based Showcase */}
+      {/* New Arrivals */}
       <section className="py-24 md:py-40 relative overflow-hidden">
         {/* Looping background — mobile pe video, desktop pe 3 images (lazy) */}
         <ShowcaseBackground isMobile={isMobile} />
@@ -534,13 +397,13 @@ export default function Home() {
         >
           <div>
             <span className="font-mono font-bold tracking-widest uppercase mb-4 block text-accent">
-              Curated for Now
+              Naya Stock
             </span>
             <h2 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black uppercase italic mb-4 tracking-tight text-white">
-              {timeSlot.title}
+              New Arrivals
             </h2>
             <p className="text-lg sm:text-2xl font-medium text-white/80">
-              {timeSlot.desc}
+              Fresh pairs, just in store. Ask the price on WhatsApp.
             </p>
           </div>
           <Link href="/shoes" className="hidden md:flex items-center gap-3 font-display font-bold text-xl uppercase tracking-widest transition-colors text-white hover:text-accent">
@@ -548,38 +411,22 @@ export default function Home() {
           </Link>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {timeBasedProducts.length > 0 ? timeBasedProducts.map((product, idx) => (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+          {newArrivals.map((product, idx) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: (idx % 4) * 0.08 }}
             >
-              <ProductCard 
-                product={product} 
-                imageFallback={fallbacks[idx % fallbacks.length]}
-              />
-            </motion.div>
-          )) : featuredProducts?.slice(0,4).map((product, idx) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-            >
-              <ProductCard 
-                product={product} 
-                imageFallback={fallbacks[idx % fallbacks.length]}
-              />
+              <ProductCard product={product} onDark />
             </motion.div>
           ))}
         </div>
-        
+
         <div className="mt-12 text-center md:hidden">
-          <Link href="/shoes" className="inline-flex items-center gap-3 font-display font-bold text-xl uppercase tracking-widest border-b-2 border-primary pb-2 hover:text-accent hover:border-accent transition-colors">
+          <Link href="/shoes" className="inline-flex items-center gap-3 font-display font-bold text-xl uppercase tracking-widest border-b-2 border-white text-white pb-2 hover:text-accent hover:border-accent transition-colors">
             View Collection <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
@@ -610,12 +457,11 @@ export default function Home() {
           background: 'linear-gradient(90deg, transparent, rgba(220,38,38,0.7) 30%, rgba(255,100,50,0.9) 50%, rgba(220,38,38,0.7) 70%, transparent)',
         }} />
         <div className="relative z-10 container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6">
             {[
-              { value: 500, suffix: '+', label: 'Kicks Available', delay: 0 },
-              { value: 10, suffix: '+', label: 'Top Brands', delay: 0.1 },
-              { value: 10, suffix: '', label: 'Years of Passion', delay: 0.2 },
-              { value: 100, suffix: '%', label: 'Authentic', delay: 0.3 },
+              { value: items.length, suffix: '', label: 'Designs Online', delay: 0 },
+              { value: brandCount, suffix: '', label: 'Brands', delay: 0.1 },
+              { value: 7, suffix: '', label: 'Din Khula', delay: 0.2 },
             ].map(({ value, suffix, label, delay }) => (
               <motion.div
                 key={label}
@@ -821,66 +667,11 @@ export default function Home() {
               Customer Reviews
             </span>
             <h2 className="font-display text-3xl font-black uppercase italic tracking-tight text-white sm:text-5xl">
-              Loved By <span className="text-accent">Sneakerheads</span>
+              Aapka <span className="text-accent">Experience</span>
             </h2>
           </motion.div>
 
-          <p className="mt-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest text-white/50 sm:text-sm">
-            <span className="text-accent">★★★★★</span> 4.9 Average Rating · 500+ Happy Customers
-          </p>
-
-          <div className="relative mt-10">
-            {/* Edge fade overlays */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0a0a0a] to-transparent md:w-28" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0a0a0a] to-transparent md:w-28" />
-
-            {[
-              { items: customerReviewsRow1, duration: "45s", reverse: false },
-              { items: customerReviewsRow2, duration: "58s", reverse: true },
-            ].map((row) => (
-              <div key={row.duration} className="reviews-marquee overflow-hidden py-2.5">
-                <div
-                  className={row.reverse ? "reviews-track-reverse" : "reviews-track"}
-                  style={{ "--marquee-duration": row.duration } as CSSProperties}
-                >
-                  {[0, 1].map((copy) => (
-                    <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
-                      {row.items.map((review) => (
-                        <article
-                          key={`${review.name}-${copy}`}
-                          className="group relative flex w-[250px] shrink-0 flex-col overflow-hidden border border-white/15 bg-white/5 p-4 transition duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/40 hover:bg-white/[0.07] sm:w-[290px]"
-                        >
-                          {/* Product image background */}
-                          <img
-                            src={review.image}
-                            alt=""
-                            aria-hidden="true"
-                            loading="lazy"
-                            decoding="async"
-                            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-                          />
-                          <div
-                            className="pointer-events-none absolute inset-0"
-                            style={{
-                              background: "linear-gradient(180deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.9) 100%)",
-                            }}
-                          />
-
-                          {/* Accent line at top on hover */}
-                          <div className="absolute left-0 top-0 z-10 h-[2px] w-0 bg-accent transition-all duration-300 group-hover:w-full" />
-
-                          <p className="relative z-10 flex-1 text-sm leading-relaxed text-white/85">"{review.review}"</p>
-                          <p className="relative z-10 mt-3 border-t border-white/10 pt-3 font-display text-sm font-bold uppercase tracking-wide text-white">
-                            — {review.name}
-                          </p>
-                        </article>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-
+          <div className="relative">
             {/* Google review invite card */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}

@@ -1,9 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
+import { Redirect, Route, Switch, Router as WouterRouter, useLocation, useSearch } from 'wouter';
 import { Shell } from './components/layout/Shell';
 import { useEffect, lazy, Suspense } from 'react';
 
@@ -18,16 +16,21 @@ function ScrollToTop() {
 // Pages — lazy loaded for code splitting
 // Home eager: landing page hai, alag chunk ka extra network round-trip LCP slow karta tha
 import Home from './pages/Home';
-const Products = lazy(() => import('./pages/Products'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
-const Cart = lazy(() => import('./pages/Cart'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const ShoesCategory = lazy(() => import('./pages/ShoesCategory'));
 const Gallery = lazy(() => import('./pages/Gallery'));
+const Admin = lazy(() => import('./pages/Admin'));
 const KaithalShoesShop = lazy(() => import('./pages/KaithalShoesShop'));
 
 const queryClient = new QueryClient();
+
+/** Purane /products aur /cart links ab Collection par jaate hain. */
+function ToCollection() {
+  const search = useSearch();
+  return <Redirect to={search ? `/shoes?${search}` : '/shoes'} replace />;
+}
 
 function PageLoader() {
   return (
@@ -45,12 +48,13 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
-          <Route path="/products" component={Products} />
+          <Route path="/products" component={ToCollection} />
           <Route path="/products/:id" component={ProductDetail} />
           <Route path="/shoes" component={ShoesCategory} />
           <Route path="/gallery" component={Gallery} />
-          <Route path="/cart" component={Cart} />
+          <Route path="/cart" component={ToCollection} />
           <Route path="/contact" component={Contact} />
+          <Route path="/admin" component={Admin} />
           <Route path="/shoes-shop-kaithal" component={KaithalShoesShop} />
           <Route component={NotFound} />
         </Switch>
@@ -63,12 +67,9 @@ function App() {
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Router />
-          </WouterRouter>
-          <Toaster />
-        </TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
       </QueryClientProvider>
     </HelmetProvider>
   );

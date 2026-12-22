@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { INSTAGRAM_URL, MAPS_URL, WHATSAPP_NUMBER, YOUTUBE_URL } from "@/data/siteConfig";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -9,14 +10,9 @@ const navLinks = [
   { label: "Shoes Shop Kaithal", path: "/shoes-shop-kaithal" },
 ];
 
-const WHATSAPP_NUMBER = "917900051580";
-const INSTAGRAM_USER = "ozy_sneakers";
-const YOUTUBE_URL = "https://www.youtube.com/@OzySneakers1223";
-const MAPS_URL = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";
-
 const connectLinks = [
   { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}` },
-  { label: "Instagram", href: `https://www.instagram.com/${INSTAGRAM_USER}` },
+  { label: "Instagram", href: INSTAGRAM_URL },
   { label: "YouTube", href: YOUTUBE_URL },
   { label: "Location", href: MAPS_URL },
 ];
@@ -26,6 +22,8 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-primary text-primary-foreground pt-14 md:pt-24 pb-10 md:pb-12">
       {/* Background image with dark overlay */}
       <img
+        srcSet="/hero-collection-mobile.webp 860w, /hero-desktop.webp 1672w"
+        sizes="(max-width: 767px) 430px, 100vw"
         src="/hero-desktop.webp"
         alt=""
         aria-hidden="true"
@@ -45,14 +43,14 @@ export function Footer() {
           {/* Brand */}
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-2 mb-6 group">
-              <span className="font-display font-black text-3xl md:text-4xl tracking-tighter uppercase italic text-primary-foreground group-hover:text-accent transition-colors duration-300 whitespace-nowrap">
+              <span className="font-display font-black text-2xl sm:text-3xl md:text-4xl tracking-tighter uppercase italic text-primary-foreground group-hover:text-accent transition-colors duration-300 whitespace-nowrap">
                 Ozy<span className="text-accent">Sneakers</span>
               </span>
             </Link>
             <p className="text-primary-foreground/70 text-lg leading-relaxed font-medium">
               Premium sports sneakers for athletes and enthusiasts.
               Ozy Sneakers — shoes shop in Pundri, District Kaithal, Haryana. Kaithal, Cheeka, Kalayat aur aas-paas ke customers ke liye.
-              Genuine Nike, Jordan, New Balance, Onitsuka Tiger.
+              Nike, Jordan, Adidas, Asics, New Balance aur Onitsuka Tiger styles.
             </p>
           </div>
 

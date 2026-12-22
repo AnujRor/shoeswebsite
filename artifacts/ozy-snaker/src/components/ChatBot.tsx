@@ -7,6 +7,34 @@ interface Message {
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+/* ── Chat request helpers ─────────────────────────── */
+
+const FALLBACK_TEXT =
+  "Abhi jawab nahi aa paya. Dobara try karein, ya WhatsApp / call karein: 79000-51580.";
+const REQUEST_TIMEOUT_MS = 70_000;
+
+/**
+ * Free server 15 min khaali rehne par so jata hai aur jaagne mein 30-60s leta hai.
+ * Us waqt 5xx ya connection error aaye to ek baar khud dobara try karte hain.
+ */
+async function requestChat(messages: Message[]): Promise<Response> {
+  const send = () =>
+    fetch(`${BASE}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  try {
+    const res = await send();
+    if (res.status < 500) return res;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") throw err;
+  }
+  await new Promise((r) => setTimeout(r, 2000));
+  return send();
+}
+
 /* ── TTS helpers ─────────────────────────────────── */
 
 const VOICE_KEY = "ozy_voice_on";
@@ -42,6 +70,22 @@ export function ChatBot() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
+
+  /* Visitor ke type karne se pehle hi server ko jagao */
+  useEffect(() => {
+    fetch(`${BASE}/api/healthz`).catch(() => {});
+  }, []);
+
+  /* 5s se zyada lage to batao ki kaam chal raha hai */
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => clearTimeout(timer);
+  }, [loading]);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   /* ── voice state ─────────────────────────────── */
@@ -212,17 +256,13 @@ export function ChatBot() {
     setMessages((prev) => [...prev, assistantMsg]);
 
     try {
-      const res = await fetch(`${BASE}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: newMessages }),
-      });
+      const res = await requestChat(newMessages);
 
       if (!res.ok || !res.body) {
         const msg =
           res.status === 429
             ? "Bahut saare messages aa gaye, thodi der baad try karein."
-            : "Kuch problem aayi, dobara try karein.";
+            : FALLBACK_TEXT;
         setMessages((prev) => {
           const updated = [...prev];
           updated[updated.length - 1] = { role: "assistant", content: msg };
@@ -299,7 +339,7 @@ export function ChatBot() {
         const updated = [...prev];
         updated[updated.length - 1] = {
           role: "assistant",
-          content: "Network error aayi, dobara try karein.",
+          content: FALLBACK_TEXT,
         };
         return updated;
       });
@@ -424,7 +464,7 @@ export function ChatBot() {
           {/* Messages */}
           <div
             className="flex-1 overflow-y-auto p-3 space-y-3"
-            style={{ maxHeight: "min(350px, 50vh)", minHeight: "180px" }}
+            style={{ maxHeight: "min(350px, calc(100dvh - 290px))", minHeight: "min(180px, calc(100dvh - 290px))" }}
           >
             {messages.map((msg, i) => (
               <div
@@ -447,7 +487,7 @@ export function ChatBot() {
                         }
                   }
                 >
-                  {msg.content}
+                  {msg.content.replace(/\*\*/g, "")}
                   {loading &&
                     i === messages.length - 1 &&
                     msg.role === "assistant" &&
@@ -465,6 +505,11 @@ export function ChatBot() {
                           className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce"
                           style={{ animationDelay: "300ms" }}
                         />
+                        {slow && (
+                          <span className="ml-1 text-xs text-gray-400">
+                            Server chalu ho raha hai, thoda rukein…
+                          </span>
+                        )}
                       </span>
                     )}
                 </div>

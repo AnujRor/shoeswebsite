@@ -776,3 +776,11 @@ Local Windows helper scripts: `start.bat`, `start-all.bat`
 - Prerender: har page apna JS chunk/hero preload karta hai, Home ki hero baaki pages par download nahi hoti; vercel.json mein `/catalog` aur hero photos ka cache header
 - Gallery photos par width/height (pehle phone par saari photos ek saath load hoti thi)
 - User request: price button English mein — "Ask Price on WhatsApp"; WhatsApp message, Home New Arrivals line aur product page ki price line bhi English
+
+### 71. Chatbot fix — atakna aur galat jaankari
+**Date:** 2026-12-22
+- User report: chatbot kaam nahi kar raha. Live test: jawab aata tha par kabhi 8s "..." par atakta tha; Render so raha ho to 30-60s. Pakka root cause live logs ke bina confirm nahi hua
+- Backend `chat.ts`: SDK ka lamba retry band, 120b limit/error/khaali jawab de to turant `gpt-oss-20b`; `reasoning_effort: low`, limit 512 → 1024 tokens
+- Frontend `ChatBot.tsx`: page khulte hi `/api/healthz` se server jagata hai, 5xx/connection error par 1 auto-retry, 5s baad "Server chalu ho raha hai", fail par phone number; `**` stars nahi dikhte; chhoti screen par header menu ke neeche nahi chhupta
+- Bot jhooth bol raha tha (ladies shoes milte hain, home delivery nahi, sab original hain) → system prompt mein FAQ wale sahi facts + "andaza mat lagao" + original/copy par koi daava nahi
+- Verify: mock Groq se limit, khaali jawab, sab fail aur soya hua server test pass; asli AI ke jawab deploy ke baad check karne hain

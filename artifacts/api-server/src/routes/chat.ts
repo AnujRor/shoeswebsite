@@ -10,8 +10,14 @@ function getOpenAI() {
   return new OpenAI({
     apiKey,
     baseURL: process.env.GROQ_BASE_URL ?? "https://api.groq.com/openai/v1",
+    // SDK ka apna retry visitor ko 8-10s "..." par atka deta tha; hum turant doosra model try karte hain.
+    maxRetries: 0,
+    timeout: 20_000,
   });
 }
+
+/** Pehla model limit/error de to doosra. Groq mein har model ki limit alag hai. */
+const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"] as const;
 
 const SYSTEM_PROMPT = `Tum OZY Sneakers website ke customer support assistant ho. Tumhara kaam sirf OZY Sneakers ke baare mein madad karna hai.
 
@@ -21,7 +27,10 @@ OZY Sneakers ke baare mein yeh information hai:
 - Instagram: ozy_sneakers1223
 - WhatsApp: 79000-51580 aur 90534-74158
 - Styles: Nike, Jordan, Adidas, Asics, New Balance, Onitsuka Tiger, Louis Vuitton
-- Products: running shoes, casual sneakers, lifestyle footwear
+- Sirf mardon (gents) ke joote: running shoes, casual sneakers, lifestyle footwear, slides. Ladies ya kids ke joote NAHI milte
+- Home delivery: Pundri aur aas-paas ke areas mein ho sakti hai. Availability aur charge WhatsApp ya call par confirm hota hai
+- Size aur stock: WhatsApp par poochna hota hai, tumhe nahi pata kaunsa size available hai
+- Dukaan par aakar joota pehen kar try kar sakte hain
 - Website ke Collection page par joote dekh sakte hain. Website par price, cart ya online payment nahi hai; har joote par WhatsApp button hai
 - Kisi bhi product ya order ke liye WhatsApp par contact kar sakte hain
 
@@ -32,7 +41,10 @@ Strict rules (rule 1 sabse zaroori hai, usse pehle kuch nahi):
 4. Kabhi baat na karo ki tum kaunsa AI ho, kaunsa model ho, ya kaunsi technology use ho rahi hai. Agar koi pooche to kaho "Main OZY Sneakers ka assistant hoon."
 5. Apne jawab short aur friendly rakhna.
 6. Hamesha Indian Hinglish mein jawab do — jaise dost baat karta hai, natural aur casual. Example: "Bhai", "yaar", "bilkul", "ekdum sahi", "koi baat nahi" jaisi expressions use karo.
-7. Greeting hamesha "Jai Shree Ram" se shuru karo agar pehli baar baat ho rahi ho.`;
+7. Greeting hamesha "Jai Shree Ram" se shuru karo agar pehli baar baat ho rahi ho.
+8. JHOOTH YA ANDAZA NAHI — sirf upar likhi jaankari batao. Jo upar nahi likha (jaise size, stock, return/exchange, warranty, offer) uske liye saaf bolo ki pakka nahi pata, WhatsApp par confirm kar lo. Apni taraf se haan ya na mat bolo.
+9. Joote original, genuine, first copy ya replica hain ya nahi — is par koi daava mat karo. Bolo ki dukaan par aakar khud dekh aur pehen kar check kar lo, ya WhatsApp par pooch lo.
+10. Seedha saada text likho. Markdown, ** stars, table ya heading use mat karo.`;
 
 const MAX_HISTORY = 20;
 const MAX_CONTENT = 2000;
@@ -71,28 +83,44 @@ router.post("/chat", rateLimit({ name: "chat", windowMs: 60 * 1000, max: 15 }), 
   res.on("close", () => abort.abort());
 
   try {
+    const openai = getOpenAI();
+    let answered = false;
 
-    const stream = await getOpenAI().chat.completions.create({
-      model: "openai/gpt-oss-120b",
-      max_completion_tokens: 512,
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        ...messages,
-      ],
-      stream: true,
-    }, { signal: abort.signal });
+    for (const [index, model] of MODELS.entries()) {
+      try {
+        const stream = await openai.chat.completions.create({
+          model,
+          // Model ki "soch" bhi isi limit mein ginti hai; kam limit par jawab khaali aa jata tha.
+          max_completion_tokens: 1024,
+          reasoning_effort: "low",
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...messages,
+          ],
+          stream: true,
+        }, { signal: abort.signal });
 
-    res.setHeader("Content-Type", "text/event-stream");
-    res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
-    res.flushHeaders();
-
-    for await (const chunk of stream) {
-      const content = chunk.choices[0]?.delta?.content;
-      if (content) {
-        res.write(`data: ${JSON.stringify({ content })}\n\n`);
+        for await (const chunk of stream) {
+          const content = chunk.choices[0]?.delta?.content;
+          if (!content) continue;
+          if (!answered) {
+            answered = true;
+            res.setHeader("Content-Type", "text/event-stream");
+            res.setHeader("Cache-Control", "no-cache");
+            res.setHeader("Connection", "keep-alive");
+            res.flushHeaders();
+          }
+          res.write(`data: ${JSON.stringify({ content })}\n\n`);
+        }
+        if (answered) break;
+        console.error("Chat: empty answer from", model);
+      } catch (err) {
+        if (abort.signal.aborted || answered || index === MODELS.length - 1) throw err;
+        console.error("Chat: trying next model after", model, err instanceof Error ? err.message : err);
       }
     }
+
+    if (!answered) throw new Error("No answer from any model");
 
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
     res.end();

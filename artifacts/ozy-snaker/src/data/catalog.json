@@ -1,4 +1,7 @@
 [
+  {"id": "reebok-superfloat-white-red", "name": "Reebok Superfloat+ White Red", "brand": "Reebok", "image": "/catalog/reebok-superfloat-white-red.webp", "images": ["/catalog/reebok-superfloat-white-red.webp", "/catalog/reebok-superfloat-white-red-2.webp"], "isNew": true},
+  {"id": "nike-running-white-red", "name": "Nike Running White Red", "brand": "Nike", "image": "/catalog/nike-running-white-red.webp", "images": ["/catalog/nike-running-white-red.webp", "/catalog/nike-running-white-red-2.webp"], "isNew": true},
+  {"id": "reebok-superfloat-black-red", "name": "Reebok Superfloat+ Black Red", "brand": "Reebok", "image": "/catalog/reebok-superfloat-black-red.webp", "images": ["/catalog/reebok-superfloat-black-red.webp", "/catalog/reebok-superfloat-black-red-2.webp"], "isNew": true},
   {"id": "jordan-13-multicolor", "name": "Jordan 13 Multicolor", "brand": "Jordan", "image": "/catalog/jordan-13-multicolor.webp", "isNew": true},
   {"id": "asics-gel-nyc-black-green", "name": "Asics Gel-NYC Black Green", "brand": "Asics", "image": "/catalog/asics-gel-nyc-black-green.webp", "isNew": true},
   {"id": "onitsuka-mexico-66-white-blue", "name": "Onitsuka Tiger Mexico 66 White Blue", "brand": "Onitsuka Tiger", "image": "/catalog/onitsuka-mexico-66-white-blue.webp", "isNew": true},

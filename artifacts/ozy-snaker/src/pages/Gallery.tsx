@@ -46,6 +46,9 @@ import img35 from "@assets/1000058304_1784973470361.webp";
 //  3. galleryItems array mein { type: "video", src: variable } add karo
 
 const galleryItems: { type: "image" | "video"; src: string; width?: number; height?: number }[] = [
+  { type: "image", src: "/catalog/reebok-superfloat-white-red-2.webp", width: 900, height: 900 },
+  { type: "image", src: "/catalog/nike-running-white-red-2.webp", width: 900, height: 900 },
+  { type: "image", src: "/catalog/reebok-superfloat-black-red-2.webp", width: 900, height: 900 },
   // Client ke Instagram (@ozy_sneakers1223) se — public/catalog/
   { type: "image", src: "/catalog/shop-display.webp", width: 800, height: 986 },
   ...catalogSnapshot.filter((item) => item.isNew).map((item) => ({ type: "image" as const, src: item.image, width: 900, height: 900 })),

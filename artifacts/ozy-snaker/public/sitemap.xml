@@ -37,6 +37,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ozy-sneakers-frontend.vercel.app/products/reebok-superfloat-white-red</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ozy-sneakers-frontend.vercel.app/products/nike-running-white-red</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ozy-sneakers-frontend.vercel.app/products/reebok-superfloat-black-red</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ozy-sneakers-frontend.vercel.app/products/jordan-13-multicolor</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>

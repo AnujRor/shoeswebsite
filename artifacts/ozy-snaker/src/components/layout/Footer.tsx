@@ -12,7 +12,7 @@ const pageLinks = [
   { label: "Shoes Shop Kaithal", path: "/shoes-shop-kaithal" },
 ];
 
-const brands = ["Jordan", "Nike", "Onitsuka Tiger", "Adidas", "New Balance", "Asics"];
+const brands = ["Jordan", "Nike", "Onitsuka Tiger", "Adidas", "New Balance", "Reebok"];
 
 const socials = [
   { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}`, Icon: SiWhatsapp },

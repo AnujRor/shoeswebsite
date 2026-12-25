@@ -28,7 +28,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <title>Joota nahi mila – Ozy Sneakers</title>
           <meta name="robots" content="noindex, nofollow" />
         </Helmet>
-        <h1 className="mb-4 font-display text-3xl font-bold uppercase">Ye joota ab list mein nahi hai</h1>
+        <h1 className="mb-4 font-display text-3xl font-bold ">Ye joota ab list mein nahi hai</h1>
         <Link href="/shoes" className="font-bold text-accent hover:underline">
           Poora collection dekhein
         </Link>
@@ -91,7 +91,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         <div className="flex flex-col gap-4 lg:w-1/2">
           <div className="relative aspect-square overflow-hidden bg-secondary/30">
             {product.isNew && (
-              <span className="absolute left-4 top-4 z-10 bg-accent px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+              <span className="absolute left-4 top-4 z-10 bg-accent px-3 py-1.5 text-xs font-bold text-accent-foreground">
                 New Arrival
               </span>
             )}
@@ -126,8 +126,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
         {/* Info */}
         <div className="flex flex-col lg:w-1/2 lg:pt-4">
-          <span className="mb-2 text-sm font-bold uppercase tracking-widest text-accent">{product.brand}</span>
-          <h1 className="mb-6 font-display text-2xl font-black uppercase italic tracking-tight break-words sm:text-4xl lg:text-3xl xl:text-4xl">
+          <span className="mb-2 text-sm font-bold text-accent">{product.brand}</span>
+          <h1 className="mb-6 font-display text-2xl font-extrabold tracking-tight break-words sm:text-4xl lg:text-3xl xl:text-4xl">
             {product.name}
           </h1>
           <p className="mb-8 leading-relaxed text-muted-foreground">
@@ -145,13 +145,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           <dl className="mt-10 space-y-4 border-t border-border pt-8 text-sm">
             <div>
-              <dt className="font-bold uppercase tracking-wider">Dukaan</dt>
+              <dt className="font-bold ">Dukaan</dt>
               <dd className="mt-1 text-muted-foreground">
                 Gaushala Market (Jashan Complex), Habri Road, Pundri, Haryana 136026
               </dd>
             </div>
             <div>
-              <dt className="font-bold uppercase tracking-wider">Timing</dt>
+              <dt className="font-bold ">Timing</dt>
               <dd className="mt-1 text-muted-foreground">Roz subah 8:00 se raat 8:30 baje tak</dd>
             </div>
           </dl>
@@ -160,7 +160,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
       {/* Related */}
       <section className="mt-20 border-t border-border pt-12 md:mt-28">
-        <h2 className="mb-8 font-display text-2xl font-black uppercase italic tracking-tight sm:text-4xl">
+        <h2 className="mb-8 font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
           Ye bhi <span className="text-accent">dekhein</span>
         </h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-8">

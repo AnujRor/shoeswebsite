@@ -97,7 +97,7 @@
   --muted-foreground: 0 0% 40%;
   
   /* Infrared accent */
-  --accent: 14 100% 50%;
+  --accent: 4 80% 47%;
   --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84.2% 60.2%;
@@ -111,9 +111,9 @@
   --chart-4: 0 0% 60%;
   --chart-5: 0 0% 80%;
 
-  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
-  --app-font-display: 'Syne', sans-serif;
-  --app-font-mono: 'Space Mono', monospace;
+  --app-font-sans: 'Archivo', system-ui, sans-serif;
+  --app-font-display: 'Archivo', system-ui, sans-serif;
+  --app-font-mono: 'Archivo', system-ui, sans-serif;
   --app-font-serif: Georgia, serif;
   
   --radius: 0rem; 
@@ -170,7 +170,7 @@
   --secondary-foreground: 0 0% 98%;
   --muted: 0 0% 12%;
   --muted-foreground: 0 0% 60%;
-  --accent: 14 100% 50%;
+  --accent: 4 80% 47%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
@@ -202,7 +202,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight uppercase;
+    @apply font-display font-extrabold tracking-tight;
+    font-stretch: 112%;
+    text-wrap: balance;
   }
 }
 
@@ -378,7 +380,9 @@
 }
 
 /* Ensure images don't overflow on mobile */
-img {
-  max-width: 100%;
-  height: auto;
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }

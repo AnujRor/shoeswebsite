@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { PageHero } from "@/components/PageHero";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
@@ -119,67 +120,11 @@ export default function Gallery() {
           })}
         </script>
       </Helmet>
-      {/* Hero Section */}
-      <section className="relative w-full h-[50vh] min-h-[320px] flex items-center justify-center overflow-hidden">
-        {/* Background layers */}
-        <div className="absolute inset-0 bg-black" />
-        {/* Radial glow — orange center */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,90,0,0.22) 0%, rgba(255,90,0,0.06) 45%, transparent 70%)",
-          }}
-        />
-        {/* Top-left accent stripe */}
-        <div
-          className="absolute top-0 left-0 w-full h-1"
-          style={{ background: "linear-gradient(to right, #ff5a00, transparent)" }}
-        />
-        {/* Subtle grid overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        {/* Big faded text behind */}
-        <span
-          className="absolute select-none font-display font-black uppercase italic tracking-tighter text-white pointer-events-none"
-          style={{
-            fontSize: "clamp(80px, 18vw, 220px)",
-            opacity: 0.04,
-            whiteSpace: "nowrap",
-          }}
-        >
-          GALLERY
-        </span>
-        {/* Bottom fade to page bg */}
-        <div
-          className="absolute bottom-0 left-0 w-full h-20"
-          style={{ background: "linear-gradient(to bottom, transparent, hsl(var(--background)))" }}
-        />
-
-        {/* Hero Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative z-10 text-center px-4"
-        >
-          <span className="text-accent font-mono font-bold tracking-widest uppercase text-sm mb-5 block">
-            Our Collection
-          </span>
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-black uppercase italic tracking-tighter mb-5 leading-none text-white">
-            Ozy <span className="text-accent">Gallery</span>
-          </h1>
-          <p className="text-lg text-white/60 font-medium leading-relaxed max-w-xl mx-auto">
-            Exclusive drops, style shots, and behind-the-scenes moments.
-          </p>
-        </motion.div>
-      </section>
+      <PageHero
+        title={<>Ozy <span className="text-accent">Gallery</span></>}
+        text="Shoe designs, style shots and photos from our Pundri shop."
+        image="/catalog/onitsuka-mexico-66-white-blue.webp"
+      />
 
       {/* Grid Section */}
       <div className="container mx-auto px-4 md:px-6 py-16">
@@ -187,7 +132,7 @@ export default function Gallery() {
       {/* Grid */}
       {galleryItems.length === 0 ? (
         <div className="text-center py-32 text-muted-foreground">
-          <p className="text-2xl font-display font-black uppercase italic">Gallery coming soon</p>
+          <p className="text-2xl font-display font-extrabold ">Gallery coming soon</p>
         </div>
       ) : (
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
@@ -240,10 +185,10 @@ export default function Gallery() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="mt-16 md:mt-24 flex flex-col items-center justify-center gap-6 border-t border-border pt-12 md:pt-16 text-center"
       >
-        <p className="font-mono font-bold uppercase tracking-widest text-accent">
+        <p className="font-bold text-accent">
           Koi design pasand aaya?
         </p>
-        <h2 className="font-display font-black text-3xl sm:text-5xl uppercase italic tracking-tight">
+        <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
           Order <span className="text-accent">on WhatsApp</span>
         </h2>
         <p className="max-w-xl text-lg text-muted-foreground font-medium">
@@ -254,13 +199,13 @@ export default function Gallery() {
             href="https://wa.me/917900051580"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-accent text-white font-display font-black uppercase tracking-widest px-8 py-4 text-lg hover:bg-primary transition-colors duration-300"
+            className="inline-flex items-center justify-center bg-accent text-white font-display font-extrabold px-8 py-4 text-lg hover:bg-primary transition-colors duration-300"
           >
             Order on WhatsApp
           </a>
           <Link
             href="/shoes"
-            className="inline-flex items-center justify-center border border-primary text-primary font-display font-black uppercase tracking-widest px-8 py-4 text-lg hover:bg-accent hover:border-accent hover:text-white transition-colors duration-300"
+            className="inline-flex items-center justify-center border border-primary text-primary font-display font-extrabold px-8 py-4 text-lg hover:bg-accent hover:border-accent hover:text-white transition-colors duration-300"
           >
             View Collection
           </Link>

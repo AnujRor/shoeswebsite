@@ -417,7 +417,7 @@ export function ChatBot() {
       {/* Chat Window */}
       {open && (
         <div
-          className="fixed bottom-20 right-3 sm:right-4 z-50 w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-sm sm:max-w-md md:max-w-lg flex flex-col rounded-2xl shadow-2xl overflow-hidden border border-white/10"
+          className="fixed bottom-36 md:bottom-20 right-3 sm:right-4 z-50 w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-sm sm:max-w-md md:max-w-lg flex flex-col rounded-2xl shadow-2xl overflow-hidden border border-white/10"
           style={{ background: "#0f0f0f" }}
         >
           {/* Header */}
@@ -548,7 +548,7 @@ export function ChatBot() {
 
       {/* Toggle Button */}
       <div
-        className="fixed bottom-4 right-3 sm:right-4 z-50 flex flex-col items-center gap-1"
+        className="fixed bottom-[4.5rem] md:bottom-4 right-3 sm:right-4 z-50 flex flex-col items-center gap-1"
         style={{
           animation: open ? "none" : "robotFloat 2.5s ease-in-out infinite",
         }}

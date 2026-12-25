@@ -1,4 +1,5 @@
 import { useSubmitContact } from "@workspace/api-client-react";
+import { PageHero } from "@/components/PageHero";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -107,40 +108,11 @@ export default function Contact() {
         <meta name="twitter:description" content={seoPages.pages.contact.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
       </Helmet>
-      {/* Hero header with looping slideshow background */}
-      <section className="relative py-24 md:py-44 overflow-hidden flex items-center justify-center">
-        {/* Looping image slideshow */}
-        <AnimatePresence mode="sync">
-          <motion.img
-            key={slideIndex}
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-            src={heroSlides[slideIndex]}
-            alt={`Ozy Sneakers shop showcase slideshow image ${slideIndex + 1} - Pundri Kaithal`}
-            decoding="async"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
-          />
-        </AnimatePresence>
-        {/* Dark overlay */}
-        <div className="absolute inset-0 z-0 bg-black/65" />
-
-        <motion.div
-          initial="hidden" animate="visible" variants={fadeInUp}
-          className="relative z-10 text-center max-w-4xl mx-auto px-4 md:px-6"
-        >
-          <span className="text-accent font-mono font-bold tracking-widest uppercase mb-6 block">
-            Get in Touch
-          </span>
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-black uppercase italic tracking-tighter mb-8 leading-none text-white">
-            Hit Us <span className="text-accent">Up</span>
-          </h1>
-          <p className="text-lg sm:text-2xl text-white/75 font-medium leading-relaxed">
-            Got questions about a specific pair of kicks, or just want to talk heat? Drop us a line.
-          </p>
-        </motion.div>
-      </section>
+      <PageHero
+        title="Talk to the shop"
+        text="Ask about a pair, a size or today's timing. WhatsApp is the fastest way to reach us."
+        image="/catalog/louis-vuitton-trainer-red-white.webp"
+      />
 
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-20">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-24">
@@ -151,7 +123,7 @@ export default function Contact() {
         >
           <div className="bg-primary text-primary-foreground p-6 sm:p-10 md:p-12 h-full flex flex-col justify-between">
             <div>
-              <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight mb-8 md:mb-12 italic break-words">Hamari Dukaan</h2>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-8 md:mb-12 break-words">Hamari Dukaan</h2>
               
               <div className="space-y-8 md:space-y-10">
                 <div className="flex gap-6">
@@ -159,7 +131,7 @@ export default function Contact() {
                     <MapPin className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold uppercase tracking-widest text-xs mb-2 text-primary-foreground/70">Location</h3>
+                    <h3 className="font-bold text-xs mb-2 text-primary-foreground/70">Location</h3>
                     <p className="mb-3 font-medium text-base leading-relaxed">
                       Gaushala Market (Jashan Complex), Habri Road, Pundri, Haryana 136026
                     </p>
@@ -179,9 +151,9 @@ export default function Contact() {
                     <Phone className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold uppercase tracking-widest text-xs mb-2 text-primary-foreground/70">Call Us</h3>
-                    <p className="font-mono font-medium text-lg"><a href="tel:+917900051580" className="hover:text-accent transition-colors">+91 79000-51580</a></p>
-                    <p className="font-mono font-medium text-lg"><a href="tel:+919053474158" className="hover:text-accent transition-colors">+91 90534-74158</a></p>
+                    <h3 className="font-bold text-xs mb-2 text-primary-foreground/70">Call Us</h3>
+                    <p className="font-medium text-lg"><a href="tel:+917900051580" className="hover:text-accent transition-colors">+91 79000-51580</a></p>
+                    <p className="font-medium text-lg"><a href="tel:+919053474158" className="hover:text-accent transition-colors">+91 90534-74158</a></p>
                   </div>
                 </div>
 
@@ -190,7 +162,7 @@ export default function Contact() {
                     <Mail className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold uppercase tracking-widest text-xs mb-2 text-primary-foreground/70">Email</h3>
+                    <h3 className="font-bold text-xs mb-2 text-primary-foreground/70">Email</h3>
                     <a href="mailto:binnaror56@gmail.com" className="font-medium text-base leading-relaxed break-all hover:text-accent transition-colors">binnaror56@gmail.com</a>
                   </div>
                 </div>
@@ -200,17 +172,13 @@ export default function Contact() {
                     <Clock className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold uppercase tracking-widest text-xs mb-2 text-primary-foreground/70">Hours</h3>
+                    <h3 className="font-bold text-xs mb-2 text-primary-foreground/70">Hours</h3>
                     <p className="font-medium text-lg leading-relaxed">
                       Mon - Sun: 8AM - 8:30PM IST
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
-            
-            <div className="mt-12 md:mt-20 pt-8 md:pt-10 border-t border-primary-foreground/20">
-              <p className="font-display font-black uppercase italic text-3xl opacity-50 tracking-tighter">Stay Fast.</p>
             </div>
           </div>
         </motion.div>
@@ -220,7 +188,7 @@ export default function Contact() {
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: 0.2 }}
           className="lg:w-2/3"
         >
-          <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight mb-8 md:mb-12 italic">Send a Message</h2>
+          <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mb-8 md:mb-12 ">Send a Message</h2>
           
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -230,7 +198,7 @@ export default function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase text-xs tracking-widest font-bold text-muted-foreground">Full Name</FormLabel>
+                      <FormLabel className="text-xs font-bold text-muted-foreground">Full Name</FormLabel>
                       <FormControl>
                         <Input placeholder="Your Name" className="h-12 sm:h-14 md:h-16 rounded-none bg-secondary/30 border-transparent focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-transparent text-base sm:text-lg" {...field} />
                       </FormControl>
@@ -244,7 +212,7 @@ export default function Contact() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase text-xs tracking-widest font-bold text-muted-foreground">Email Address</FormLabel>
+                      <FormLabel className="text-xs font-bold text-muted-foreground">Email Address</FormLabel>
                       <FormControl>
                         <Input placeholder="you@example.com" type="email" className="h-12 sm:h-14 md:h-16 rounded-none bg-secondary/30 border-transparent focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-transparent text-base sm:text-lg" {...field} />
                       </FormControl>
@@ -260,7 +228,7 @@ export default function Contact() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase text-xs tracking-widest font-bold text-muted-foreground">Phone (Optional)</FormLabel>
+                      <FormLabel className="text-xs font-bold text-muted-foreground">Phone (Optional)</FormLabel>
                       <FormControl>
                         <Input placeholder="Your Phone Number" className="h-12 sm:h-14 md:h-16 rounded-none bg-secondary/30 border-transparent focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-transparent text-base sm:text-lg" {...field} />
                       </FormControl>
@@ -274,7 +242,7 @@ export default function Contact() {
                   name="subject"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase text-xs tracking-widest font-bold text-muted-foreground">Subject</FormLabel>
+                      <FormLabel className="text-xs font-bold text-muted-foreground">Subject</FormLabel>
                       <FormControl>
                         <Input placeholder="Press Inquiry, Product Question, etc." className="h-12 sm:h-14 md:h-16 rounded-none bg-secondary/30 border-transparent focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-transparent text-base sm:text-lg" {...field} />
                       </FormControl>
@@ -289,7 +257,7 @@ export default function Contact() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="uppercase text-xs tracking-widest font-bold text-muted-foreground">Message</FormLabel>
+                    <FormLabel className="text-xs font-bold text-muted-foreground">Message</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder="How can we help you?" 
@@ -305,7 +273,7 @@ export default function Contact() {
               <Button 
                 type="submit" 
                 disabled={submitContact.isPending}
-                className="h-14 sm:h-16 md:h-20 px-8 sm:px-12 md:px-16 bg-primary hover:bg-accent text-white font-display font-black text-xl sm:text-2xl uppercase tracking-widest transition-colors duration-300 rounded-none w-full md:w-auto mt-4"
+                className="h-14 sm:h-16 md:h-20 px-8 sm:px-12 md:px-16 bg-primary hover:bg-accent text-white font-display font-extrabold text-xl sm:text-2xl transition-colors duration-300 rounded-none w-full md:w-auto mt-4"
               >
                 {submitContact.isPending ? "Sending..." : "Send Message"}
               </Button>
@@ -319,7 +287,7 @@ export default function Contact() {
         initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
         className="mt-16 md:mt-24"
       >
-        <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight mb-8 italic">
+        <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mb-8 ">
           Find <span className="text-accent">Us</span>
         </h2>
         <div className="w-full h-[300px] sm:h-[400px] md:h-[500px] overflow-hidden">
@@ -338,7 +306,7 @@ export default function Contact() {
           href="https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 mt-6 bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-4 font-display font-black uppercase tracking-widest text-base sm:text-lg hover:bg-accent transition-colors duration-300"
+          className="inline-flex items-center gap-3 mt-6 bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-4 font-display font-extrabold text-base sm:text-lg hover:bg-accent transition-colors duration-300"
         >
           <MapPin className="w-5 h-5 text-accent" />
           Get Directions

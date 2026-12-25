@@ -39,14 +39,14 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-[60] transition-all duration-500 border-b border-transparent",
           useDarkText
             ? "bg-background/95 backdrop-blur-xl border-border shadow-sm py-3 md:py-4"
-            : "bg-gradient-to-b from-black/60 to-transparent py-5 md:py-8"
+            : "bg-black py-3 md:py-4"
         )}
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <span className={cn(
-              "font-display font-black text-2xl md:text-3xl tracking-tighter uppercase italic transition-colors duration-300",
+              "font-display font-extrabold text-2xl md:text-3xl tracking-tighter transition-colors duration-300",
               useDarkText ? "text-black group-hover:text-accent" : "text-white group-hover:text-accent"
             )}>
               Ozy<span className={cn(
@@ -63,7 +63,7 @@ export function Navbar() {
                 key={link.path}
                 href={link.path}
                 className={cn(
-                  "text-sm font-bold tracking-widest uppercase transition-colors duration-300 relative py-2 hover:text-accent",
+                  "text-sm font-bold transition-colors duration-300 relative py-2 hover:text-accent",
                   location === link.path
                     ? "text-accent"
                     : useDarkText ? "text-black" : "text-white"
@@ -108,7 +108,7 @@ export function Navbar() {
                   href={link.path}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "font-display font-black text-xl uppercase italic tracking-widest py-4 border-b border-border/50 last:border-0 transition-colors",
+                    "font-display font-extrabold text-xl py-4 border-b border-border/50 last:border-0 transition-colors",
                     location === link.path ? "text-accent" : "text-foreground hover:text-accent"
                   )}
                 >

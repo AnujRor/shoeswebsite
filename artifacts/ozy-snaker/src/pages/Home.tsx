@@ -1,12 +1,12 @@
-import { useCatalog } from "@/hooks/use-catalog";
+import { useMemo, useRef } from "react";
 import { Link } from "wouter";
-import { ProductCard } from "@/components/ProductCard";
+import { useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Helmet } from "react-helmet-async";
-import { INSTAGRAM_URL, SITE_URL, canonicalUrl } from "@/data/siteConfig";
+import { useCatalog } from "@/hooks/use-catalog";
+import { ProductCard } from "@/components/ProductCard";
+import { catalogSrcSet, type CatalogItem } from "@/data/catalog";
+import { INSTAGRAM_URL, MAPS_URL, SITE_URL, WHATSAPP_NUMBER, canonicalUrl, whatsappEnquiryUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
 import {
   Accordion,
@@ -15,84 +15,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-// Home showcase video — sirf mobile pe dikhta hai (desktop pe 3 image slideshow)
-import shopVideo from "@assets/best-shoes-shop.mp4";
-
-// The Classics slideshow images
-import classics1 from "@assets/1000058847_1785229670276.webp";
-import classics2 from "@assets/1000058862_1785229670278.webp";
-import classics3 from "@assets/1000058859_1785229670280.webp";
-import classics4 from "@assets/1000058853_1785229670281.webp";
-import classics5 from "@assets/1000058856_1785229670283.webp";
-
-const classicsImages = [classics1, classics2, classics3, classics4, classics5];
-
-// Time-based showcase slideshow images
-import timeBg1 from "@assets/optimized/Gemini_Generated_Image_5kyzzp5kyzzp5kyz_1786044429873.webp";
-import timeBg2 from "@assets/Gemini_Generated_Image_itzb7litzb7litzb_1786044445286.webp";
-import timeBg3 from "@assets/optimized/Gemini_Generated_Image_imaaudimaaudimaa_1786044455707.webp";
-
-const hotDropImages = [timeBg1, timeBg2, timeBg3];
-
-/**
- * Showcase background: mobile pe video, desktop pe 3-image slideshow.
- * Alag component hai taaki har 2.5s slide badalne par poora Home page
- * re-render na ho, aur video/images tabhi load hon jab section paas aaye.
- */
-function ShowcaseBackground({ isMobile }: { isMobile: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const near = useInView(ref, { once: true, margin: "0px" });
-  const visible = useInView(ref, { margin: "100px 0px" });
-  const [slideIndex, setSlideIndex] = useState(0);
-
-  useEffect(() => {
-    if (isMobile || !visible) return;
-    const timer = setInterval(() => {
-      setSlideIndex((i) => (i + 1) % hotDropImages.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, [isMobile, visible]);
-
-  return (
-    <div ref={ref} className="absolute inset-0 z-0 bg-black">
-      {near && isMobile && (
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={shopVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-      )}
-      {near && !isMobile && (
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={slideIndex}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
-            style={{
-              backgroundImage: `url(${hotDropImages[slideIndex]})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-        </AnimatePresence>
-      )}
-    </div>
-  );
-}
-
-/** Infinite CSS animations ko tab pause karo jab section screen par na ho (GPU ka kaam bachta hai). */
-function useAnimationsWhenVisible<T extends HTMLElement = HTMLElement>() {
-  const ref = useRef<T>(null);
-  const visible = useInView(ref, { margin: "100px 0px" });
-  return { ref, pausedClass: visible ? "" : " anim-paused" };
-}
+// Client ka banner; index.html ise preload karta hai
+const HERO_DESKTOP = "/hero-desktop.webp";
+const HERO_MOBILE = "/hero-mobile.webp";
+const FEATURED_ID = "onitsuka-mexico-66-yellow";
 
 /** Google Map iframe tabhi load hota hai jab user us section ke paas scroll kare. */
 function LazyMap() {
@@ -115,8 +41,6 @@ function LazyMap() {
     </div>
   );
 }
-
-const googleReviewUrl = "https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99";
 
 const frequentlyAskedQuestions = [
   {
@@ -157,78 +81,26 @@ const frequentlyAskedQuestions = [
   },
 ];
 
-// Image imports
-// Hero images public/ folder se (stable URL) — index.html inhe turant preload karta hai
-const HERO_DESKTOP = "/hero-desktop.webp";
-const HERO_MOBILE = "/hero-mobile.webp";
-import statsBg from "@assets/optimized/image_1784883327092.webp";
-
-function AnimatedStatValue({
-  value,
-  suffix,
-  delay,
-}: {
-  value: number;
-  suffix: string;
-  delay: number;
-}) {
-  const valueRef = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(valueRef, { once: true, amount: 0.6 });
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    const duration = 1100;
-    const startTime = performance.now();
-    let frameId = 0;
-
-    const animateValue = (currentTime: number) => {
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      const easedProgress = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(value * easedProgress));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(animateValue);
-      }
-    };
-
-    frameId = requestAnimationFrame(animateValue);
-    return () => cancelAnimationFrame(frameId);
-  }, [isInView, value]);
-
-  return (
-    <motion.span
-      ref={valueRef}
-      initial={{ opacity: 0, y: 18, scale: 0.86 }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : undefined}
-      transition={{ duration: 0.65, delay: delay + 0.1, ease: "easeOut" }}
-      className="text-4xl md:text-6xl font-display font-black text-white leading-none mb-3"
-    >
-      {displayValue}
-      {suffix}
-    </motion.span>
-  );
+/** Har brand ka pehla joota aur kitne design hain, sabse zyada design wala pehle. */
+function groupBrands(items: CatalogItem[]) {
+  const brands = new Map<string, { name: string; image: string; count: number }>();
+  for (const item of items) {
+    const known = brands.get(item.brand);
+    if (known) known.count += 1;
+    else brands.set(item.brand, { name: item.brand, image: item.image, count: 1 });
+  }
+  return [...brands.values()].sort((a, b) => b.count - a.count).slice(0, 6);
 }
 
 export default function Home() {
   const { items } = useCatalog();
-  const isMobile = useIsMobile();
-  const marqueeAnim = useAnimationsWhenVisible<HTMLDivElement>();
-  const classicsAnim = useAnimationsWhenVisible();
-  const reviewsAnim = useAnimationsWhenVisible();
-
   const marked = items.filter((item) => item.isNew);
   const newArrivals = (marked.length > 0 ? marked : items).slice(0, 8);
-  const brandCount = new Set(items.map((item) => item.brand)).size;
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
-  };
+  const brands = useMemo(() => groupBrands(items), [items]);
+  const featured = items.find((item) => item.id === FEATURED_ID);
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex w-full flex-col">
       {/* SEO */}
       <Helmet>
         <title>{seoPages.pages.home.title}</title>
@@ -328,390 +200,217 @@ export default function Home() {
         </script>
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="relative h-[95vh] min-h-[500px] sm:min-h-[600px] w-full flex items-end bg-black overflow-hidden">
-        {/* Hero background — mobile pe shop photo, baaki devices pe existing hero image */}
+      {/* Hero: dukaan ka apna banner poora dikhta hai, heading uske neeche */}
+      <section className="bg-black text-white">
         <picture>
           <source media="(max-width: 767px)" srcSet={HERO_MOBILE} />
           <img
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center md:object-top"
             src={HERO_DESKTOP}
-            alt="Ozy Sneakers shop hero image, Pundri Kaithal"
+            alt="Ozy Sneakers Footwear, Pundri, Kaithal: WhatsApp 79000-51580 and 90534-74158"
             fetchPriority="high"
+            className="aspect-[862/1400] w-full object-cover object-[50%_57%] md:aspect-[2.25] md:object-[50%_36%]"
           />
         </picture>
-        <div className="absolute inset-0 z-10" style={{ background: 'linear-gradient(to top, black 35%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.15) 100%)' }} />
-        
-        <div className="container mx-auto px-4 md:px-6 relative z-20 pb-6">
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="max-w-4xl pr-0 sm:pr-6 md:pr-0"
-          >
-            <span className="text-accent font-mono font-bold tracking-widest uppercase mb-6 block border-l-4 border-accent pl-4">
-              The Next Evolution
-            </span>
-            <h1 className="font-display text-[2rem] sm:text-[3.5rem] md:text-[5.5rem] lg:text-[7rem] font-black uppercase italic text-white leading-[0.85] mb-8 tracking-tighter">
-              OZY<br/>SNEAKERS
-            </h1>
-            <p className="text-gray-300 text-base sm:text-xl md:text-2xl lg:text-3xl max-w-2xl font-medium leading-relaxed">
-              Step Into Style – Ozy Sneakers
+        <div className="container mx-auto flex flex-col gap-7 px-4 pb-12 pt-7 md:px-6 md:pb-14 md:pt-9 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 className="text-[2.6rem] leading-[1] sm:text-5xl lg:text-6xl">Your next pair is in Pundri.</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">
+              Sports shoes and sneakers at Ozy Sneakers. Pick a design here, try it on at the shop.
             </p>
-          </motion.div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link
+              href="/shoes"
+              className="inline-flex min-h-14 items-center justify-center bg-accent px-8 font-bold text-white transition-colors hover:bg-white hover:text-black"
+            >
+              See all {items.length} designs
+            </Link>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-14 items-center justify-center border border-white/60 px-8 font-bold transition-colors hover:bg-white hover:text-black sm:inline-flex"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Marquee */}
-      <div className="bg-white text-black py-6 border-y-8 border-black overflow-hidden relative z-30">
-        <div ref={marqueeAnim.ref} className={`marquee-container${marqueeAnim.pausedClass}`}>
-          <div className="marquee-content font-display font-black text-xl md:text-3xl uppercase tracking-widest italic flex gap-8 md:gap-12">
-            <span>Ozy Sneakers</span>
-            <span>//</span>
-            <span>Unmatched Speed</span>
-            <span>//</span>
-            <span>Street Ready</span>
-            <span>//</span>
-            <span>Electric Energy</span>
-            <span>//</span>
-            <span>Ozy Sneakers</span>
-            <span>//</span>
-            <span>Unmatched Speed</span>
-            <span>//</span>
-            <span>Street Ready</span>
-            <span>//</span>
-            <span>Electric Energy</span>
-          </div>
-        </div>
-      </div>
-
-      {/* New Arrivals */}
-      <section className="py-24 md:py-40 relative overflow-hidden">
-        {/* Looping background — mobile pe video, desktop pe 3 images (lazy) */}
-        <ShowcaseBackground isMobile={isMobile} />
-        <div className="absolute inset-0 z-0 bg-black/60" />
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div 
-          initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-          className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8"
-        >
-          <div>
-            <span className="font-mono font-bold tracking-widest uppercase mb-4 block text-accent">
-              Naya Stock
-            </span>
-            <h2 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black uppercase italic mb-4 tracking-tight text-white">
-              New Arrivals
-            </h2>
-            <p className="text-lg sm:text-2xl font-medium text-white/80">
-              Fresh pairs, just in store. Ask the price on WhatsApp.
-            </p>
-          </div>
-          <Link href="/shoes" className="hidden md:flex items-center gap-3 font-display font-bold text-xl uppercase tracking-widest transition-colors text-white hover:text-accent">
-            View Collection <ArrowRight className="w-6 h-6" />
+      {/* New in */}
+      <section className="container mx-auto px-4 py-20 md:px-6 md:py-32">
+        <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
+          <h2 className="text-4xl md:text-6xl">New in the shop</h2>
+          <Link href="/shoes" className="hidden shrink-0 items-center gap-2 border-b-2 border-current pb-1 font-bold transition-colors hover:text-accent md:flex">
+            See all <ArrowRight className="h-5 w-5" />
           </Link>
-        </motion.div>
-
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-          {newArrivals.map((product, idx) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (idx % 4) * 0.08 }}
-            >
-              <ProductCard product={product} onDark />
-            </motion.div>
+        </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14">
+          {newArrivals.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
-
-        <div className="mt-12 text-center md:hidden">
-          <Link href="/shoes" className="inline-flex items-center gap-3 font-display font-bold text-xl uppercase tracking-widest border-b-2 border-white text-white pb-2 hover:text-accent hover:border-accent transition-colors">
-            View Collection <ArrowRight className="w-5 h-5" />
-          </Link>
-        </div>
-        </div>
+        <Link href="/shoes" className="mt-10 flex min-h-14 items-center justify-center border-2 border-black font-bold md:hidden">
+          See all {items.length} designs
+        </Link>
       </section>
 
-      {/* Stats Banner */}
-      <section
-        className="py-16 border-y border-border relative overflow-hidden"
-        style={{
-          background: '#0a0a0a',
-        }}
-      >
-        {/* Radial red glow from center */}
-        <div className="absolute inset-0" style={{
-          background: 'radial-gradient(ellipse 80% 120% at 50% 50%, rgba(220,38,38,0.28) 0%, rgba(180,20,20,0.10) 40%, transparent 70%)',
-        }} />
-        {/* Subtle diagonal lines texture */}
-        <div className="absolute inset-0 opacity-[0.04]" style={{
-          backgroundImage: 'repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)',
-          backgroundSize: '18px 18px',
-        }} />
-        {/* Bottom edge glow accent */}
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{
-          background: 'linear-gradient(90deg, transparent, rgba(220,38,38,0.7) 30%, rgba(255,100,50,0.9) 50%, rgba(220,38,38,0.7) 70%, transparent)',
-        }} />
-        <div className="absolute top-0 left-0 right-0 h-px" style={{
-          background: 'linear-gradient(90deg, transparent, rgba(220,38,38,0.7) 30%, rgba(255,100,50,0.9) 50%, rgba(220,38,38,0.7) 70%, transparent)',
-        }} />
-        <div className="relative z-10 container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6">
-            {[
-              { value: items.length, suffix: '', label: 'Designs Online', delay: 0 },
-              { value: brandCount, suffix: '', label: 'Brands', delay: 0.1 },
-              { value: 7, suffix: '', label: 'Din Khula', delay: 0.2 },
-            ].map(({ value, suffix, label, delay }) => (
-              <motion.div
-                key={label}
-                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                transition={{ delay }}
-                className="flex flex-col items-center justify-center text-center border border-white/20 bg-white/5 backdrop-blur-sm py-6 sm:py-8 px-3 sm:px-4"
-              >
-                <AnimatedStatValue value={value} suffix={suffix} delay={delay} />
-                <span className="font-bold uppercase tracking-widest text-xs text-white/70">{label}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Brand Legacy / Best Sellers */}
-      <section ref={classicsAnim.ref} className={`relative py-24 md:py-40 overflow-hidden${classicsAnim.pausedClass}`}>
-        {/* Looping infinite scroll strip as background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div
-            className="flex gap-0 h-full"
-            style={{
-              animation: "classicsScroll 18s linear infinite",
-              width: "max-content",
-            }}
-          >
-            {[...classicsImages, ...classicsImages, ...classicsImages].map((img, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 h-full"
-                style={{ width: "clamp(180px, 50vw, 384px)" }}
-              >
-                <img
-                  src={img}
-                  alt={`Classic shoes ${(i % classicsImages.length) + 1} - Ozy Sneakers Pundri Kaithal`}
-                  className="w-full h-full object-cover"
-                  width={384}
-                  height={480}
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                />
+      {/* Ek joota, poori patti */}
+      {featured && (
+        <section className="bg-[#f6b21b] text-black">
+          <div className="grid md:grid-cols-2">
+            <img
+              src={featured.image}
+              alt={`${featured.name} at Ozy Sneakers, Pundri`}
+              loading="lazy"
+              decoding="async"
+              width={715}
+              height={715}
+              className="h-[340px] w-full object-cover md:order-2 md:h-[620px]"
+            />
+            <div className="flex flex-col justify-center px-4 py-14 md:px-6 lg:pl-[max(1.5rem,calc((100vw-1536px)/2+1.5rem))] lg:pr-16">
+              <h2 className="max-w-[9em] text-5xl leading-[1] lg:text-7xl">Hard to miss in yellow.</h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed">
+                The {featured.name}. Come and try it on, or ask us about it on WhatsApp first.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+                <a
+                  href={whatsappEnquiryUrl(featured)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-14 items-center justify-center bg-black px-8 font-bold text-white transition-colors hover:bg-white hover:text-black"
+                >
+                  Ask Price on WhatsApp
+                </a>
+                <Link href={`/products/${featured.id}`} className="inline-flex min-h-14 items-center justify-center border-2 border-black px-8 font-bold transition-colors hover:bg-black hover:text-white">
+                  See this pair
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
-          {/* Dark overlay so text stays readable */}
-          <div className="absolute inset-0 bg-black/65" />
-        </div>
+        </section>
+      )}
 
-        {/* Text content on top */}
-        <div className="relative z-10 container mx-auto px-4 md:px-6">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-            className="text-center"
-          >
-            <span className="text-accent font-mono font-bold tracking-widest uppercase mb-4 block">
-              Iconic Status
-            </span>
-              <h2 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black uppercase italic mb-6 tracking-tighter text-white">The Classics</h2>
-            <p className="text-lg sm:text-2xl text-white/80 font-medium max-w-2xl mx-auto">
-              All-time favorites that define the culture and never miss.
-            </p>
-          </motion.div>
+      {/* Brands */}
+      <section className="container mx-auto px-4 py-20 md:px-6 md:py-32">
+        <h2 className="mb-10 text-4xl md:mb-14 md:text-6xl">Shop by brand</h2>
+        <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
+          {brands.map((brand) => (
+            <Link
+              key={brand.name}
+              href={`/shoes?search=${encodeURIComponent(brand.name)}`}
+              className="group relative block h-52 overflow-hidden bg-black text-white sm:h-72 lg:h-[380px]"
+            >
+              <img
+                srcSet={catalogSrcSet(brand.image)}
+                sizes="(min-width: 1024px) 480px, 50vw"
+                src={brand.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 md:inset-x-6 md:bottom-5">
+                <h3 className="text-xl leading-tight md:text-3xl">{brand.name}</h3>
+                <p className="mt-1 text-sm text-white/85 md:text-base">
+                  {brand.count} {brand.count === 1 ? "design" : "designs"}
+                </p>
+              </div>
+            </Link>
+          ))}
         </div>
-
-        <style>{`
-          @keyframes classicsScroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(calc(-100% / 3)); }
-          }
-        `}</style>
       </section>
 
-      {/* Google Maps Embed */}
-      <section className="container mx-auto px-4 md:px-6 py-24 md:py-32">
-        <motion.div
-          initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-        >
-          <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight mb-8 italic">
-            Find <span className="text-accent">Us</span>
-          </h2>
-          <LazyMap />
+      {/* Dukaan */}
+      <section className="bg-black text-white">
+        <div className="container mx-auto grid gap-10 px-4 py-20 md:px-6 md:py-28 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <img
+            src="/catalog/shop-display.webp"
+            alt="Sneakers lined up inside Ozy Sneakers, Pundri"
+            loading="lazy"
+            decoding="async"
+            width={800}
+            height={986}
+            className="h-[380px] w-full object-cover md:h-[600px]"
+          />
+          <div>
+            <h2 className="text-4xl leading-[1.02] md:text-6xl">Try them on before you pay.</h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-white/85">
+              Wear both shoes, walk around, check the fit. Buy only if they feel right.
+            </p>
+            <dl className="mt-10 border-t border-white/25">
+              <div className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[110px_1fr]">
+                <dt className="font-bold">Where</dt>
+                <dd className="text-white/85">Gaushala Market (Jashan Complex), Habri Road, Pundri, Haryana 136026</dd>
+              </div>
+              <div className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[110px_1fr]">
+                <dt className="font-bold">Open</dt>
+                <dd className="text-white/85">8:00 am to 8:30 pm, every day</dd>
+              </div>
+              <div className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[110px_1fr]">
+                <dt className="font-bold">Call</dt>
+                <dd className="flex flex-wrap gap-x-6 gap-y-2 text-white/85">
+                  <a href="tel:+917900051580" className="underline underline-offset-4 hover:text-white">79000-51580</a>
+                  <a href="tel:+919053474158" className="underline underline-offset-4 hover:text-white">90534-74158</a>
+                </dd>
+              </div>
+            </dl>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-14 w-full items-center justify-center bg-accent px-8 font-bold text-white transition-colors hover:bg-white hover:text-black sm:w-auto"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+        <LazyMap />
+      </section>
+
+      {/* FAQ */}
+      <section className="container mx-auto grid gap-10 px-4 py-20 md:px-6 md:py-32 lg:grid-cols-[4fr_7fr] lg:gap-20" aria-labelledby="faq-heading">
+        <div>
+          <h2 id="faq-heading" className="text-4xl md:text-6xl">Before you visit</h2>
+          <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
+            Aur sawaal hai? Shop team se direct WhatsApp par baat karein.
+          </p>
           <a
-            href="https://maps.app.goo.gl/o6bLhxxsyr9JjLQ99"
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 mt-6 bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-4 font-display font-black uppercase tracking-widest text-base sm:text-lg hover:bg-accent transition-colors duration-300"
+            className="mt-6 inline-flex min-h-12 items-center border-b-2 border-current font-bold transition-colors hover:text-accent"
           >
-            Get Directions
+            WhatsApp the shop
           </a>
-        </motion.div>
-      </section>
-
-      {/* Frequently Asked Questions */}
-      <section className="border-t border-border bg-neutral-50 py-20 md:py-28" aria-labelledby="faq-heading">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-            className="mx-auto max-w-4xl"
-          >
-            <div className="mb-10 text-center md:mb-14">
-              <span className="mb-4 block font-mono text-xs font-bold uppercase tracking-widest text-accent">
-                Before You Visit
-              </span>
-              <h2
-                id="faq-heading"
-                className="font-display text-3xl font-black uppercase italic tracking-tight text-foreground sm:text-5xl"
-              >
-                Frequently <span className="text-accent">Asked</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Ozy Sneakers ki location, collection, size aur store visit se jude common sawaalon ke answers.
-              </p>
-            </div>
-
-            <Accordion type="single" collapsible className="border-t border-black/15">
-              {frequentlyAskedQuestions.map((item, index) => (
-                <AccordionItem
-                  key={item.question}
-                  value={`faq-${index}`}
-                  className="border-b border-black/15"
-                >
-                  <AccordionTrigger className="min-h-[68px] py-5 text-left font-display text-base font-bold uppercase tracking-wide text-foreground hover:no-underline sm:text-lg [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-accent">
-                    {item.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6 pr-10 text-sm leading-7 text-muted-foreground sm:text-base">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-
-            <div className="mt-8 flex flex-col items-center justify-between gap-4 border border-black/10 bg-white p-5 sm:flex-row sm:px-6">
-              <p className="text-center font-medium text-foreground sm:text-left">
-                Aur sawaal hai? Shop team se direct baat karein.
-              </p>
-              <a
-                href="https://wa.me/917900051580"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center bg-accent px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-black"
-              >
-                WhatsApp Now
-              </a>
-            </div>
-          </motion.div>
         </div>
-      </section>
-
-      {/* Customer Reviews */}
-      <section ref={reviewsAnim.ref} id="reviews" className={`relative overflow-hidden border-t border-border bg-[#0a0a0a] py-20 md:py-28${reviewsAnim.pausedClass}`}>
-        {/* Background image with heavy dark overlay */}
-        <img
-          src={statsBg}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'linear-gradient(180deg, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.84) 45%, rgba(10,10,10,0.96) 100%)',
-          }}
-        />
-        {/* Subtle ambient glow */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,255,255,0.05), transparent 70%)',
-          }}
-        />
-
-        {/* Floating particles */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={i}
-              className="review-particle absolute h-1 w-1 rounded-full bg-white/20"
-              style={{
-                left: `${15 + i * 15}%`,
-                top: `${20 + (i % 3) * 25}%`,
-                animationDuration: `${3 + i * 0.5}s`,
-                animationDelay: `${i * 0.3}s`,
-              }}
-            />
+        <Accordion type="single" collapsible className="border-t border-black/20">
+          {frequentlyAskedQuestions.map((item, index) => (
+            <AccordionItem key={item.question} value={`faq-${index}`} className="border-b border-black/20">
+              <AccordionTrigger className="min-h-[68px] py-5 text-left text-lg font-bold hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-6 pr-8 text-base leading-7 text-muted-foreground">
+                {item.answer}
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
+      </section>
 
-        <div className="relative z-10 container mx-auto px-4 md:px-6">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-            className="mb-12 text-center"
+      {/* Review */}
+      <section id="reviews" className="bg-accent text-white">
+        <div className="container mx-auto flex flex-col gap-8 px-4 py-16 md:flex-row md:items-center md:justify-between md:px-6 md:py-20">
+          <h2 className="max-w-[13em] text-4xl leading-[1.02] md:text-6xl">Been to the shop? Tell others how it was.</h2>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-14 shrink-0 items-center justify-center bg-white px-8 font-bold text-black transition-colors hover:bg-black hover:text-white"
           >
-            <span className="mb-4 block font-mono font-bold uppercase tracking-widest text-accent">
-              Customer Reviews
-            </span>
-            <h2 className="font-display text-3xl font-black uppercase italic tracking-tight text-white sm:text-5xl">
-              Aapka <span className="text-accent">Experience</span>
-            </h2>
-          </motion.div>
-
-          <div className="relative">
-            {/* Google review invite card */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="relative z-10 mx-auto mt-14 max-w-md border border-white/15 bg-white/5 p-8 text-center backdrop-blur-sm sm:p-10"
-            >
-              <div className="relative mx-auto flex h-[52px] w-[52px] items-center justify-center bg-white">
-                {[0, 1].map((i) => (
-                  <span
-                    key={i}
-                    className="ripple-ring absolute inset-0 border border-accent/70"
-                    style={{ animationDelay: `${i * 1.5}s` }}
-                  />
-                ))}
-                <svg viewBox="0 0 24 24" className="h-6 w-6">
-                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.57 5.57 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z" />
-                  <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09z" />
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z" />
-                </svg>
-              </div>
-              <p className="mt-5 font-display text-xl font-black uppercase italic text-white sm:text-2xl">
-                Visit Pasand <span className="text-accent">Aayi?</span> 👟
-              </p>
-              <p className="mt-2.5 font-mono text-xs leading-relaxed tracking-wide text-white/50">
-                Bas 2 minute do — aapka review doosre sneakerheads ki madad karega
-              </p>
-              <a
-                href={googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-6 inline-flex items-center gap-2.5 bg-white px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
-              >
-                Write a Google Review
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
-            </motion.div>
-          </div>
+            Write a Google review
+          </a>
         </div>
       </section>
     </div>

@@ -14,9 +14,9 @@ export function ProductCard({ product, className, onDark }: ProductCardProps) {
   return (
     <article className={cn("group flex h-full w-full flex-col", className)}>
       <Link href={`/products/${product.id}`} className="block">
-        <div className="relative mb-4 aspect-square overflow-hidden border border-transparent bg-secondary/30 transition-colors duration-300 group-hover:border-accent">
+        <div className="relative mb-4 aspect-square overflow-hidden bg-secondary">
           {product.isNew && (
-            <span className="absolute left-3 top-3 z-10 bg-accent px-2 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+            <span className="absolute left-3 top-3 z-10 bg-accent px-2 py-1 text-xs font-bold text-accent-foreground">
               New
             </span>
           )}
@@ -34,7 +34,7 @@ export function ProductCard({ product, className, onDark }: ProductCardProps) {
         </div>
         <span
           className={cn(
-            "text-xs font-semibold uppercase tracking-wider",
+            "text-xs font-semibold ",
             onDark ? "text-white/60" : "text-muted-foreground",
           )}
         >
@@ -42,7 +42,7 @@ export function ProductCard({ product, className, onDark }: ProductCardProps) {
         </span>
         <h3
           className={cn(
-            "mt-1 font-display text-sm font-bold uppercase leading-tight tracking-tight transition-colors group-hover:text-accent sm:text-base",
+            "mt-1 font-display text-base font-bold leading-snug transition-colors group-hover:text-accent sm:text-lg",
             onDark && "text-white",
           )}
         >

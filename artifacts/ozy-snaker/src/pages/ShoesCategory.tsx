@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useSearch } from "wouter";
 import { SITE_URL, canonicalUrl } from "@/data/siteConfig";
 import seoPages from "@/data/seoPages.json";
 import { useCatalog } from "@/hooks/use-catalog";
+import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 
 const ALL = "All";
@@ -53,39 +53,11 @@ export default function ShoesCategory() {
         <meta name="twitter:description" content={seoPages.pages.shoes.description} />
         <meta name="twitter:image" content="https://ozy-sneakers-frontend.vercel.app/og-image.webp" />
       </Helmet>
-      {/* Hero Banner */}
-      <section className="relative h-[45vh] min-h-[300px] w-full flex items-end bg-black overflow-hidden">
-        <picture>
-          <source media="(max-width: 767px)" srcSet="/hero-collection-mobile.webp" />
-          <img
-            src="/hero-desktop.webp"
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-0 z-0 h-full w-full object-cover object-top"
-          />
-        </picture>
-        <div
-          className="absolute inset-0 z-10"
-          style={{
-            background:
-              "linear-gradient(to top, black 30%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.15) 100%)",
-          }}
-        />
-        <div className="container mx-auto px-4 md:px-6 relative z-20 pb-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-          >
-            <span className="text-accent font-mono font-bold tracking-widest uppercase mb-3 block border-l-4 border-accent pl-4 text-sm">
-              Ozy Sneakers
-            </span>
-            <h1 className="font-display text-[1.85rem] min-[430px]:text-[2.25rem] sm:text-[4rem] md:text-[5rem] font-black uppercase italic text-white leading-[0.85] tracking-tighter">
-              Our<br />Collection
-            </h1>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title="Our collection"
+        text="Tap any pair to see it up close, then ask the price on WhatsApp."
+        image="/catalog/jordan-basketball-white-black.webp"
+      />
 
       <div className="container mx-auto px-4 pb-24 pt-10 md:px-6 md:pt-14">
         {/* Search */}
